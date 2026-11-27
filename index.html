@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#060913" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Aura Finanças" />
+  <title>Aura Glass — Controle Pessoal de Gastos &amp; Salário</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Fundo Atmosférico Liquid Glass Dinâmico -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-primary" id="ambientOrb1"></div>
+    <div class="orb orb-secondary" id="ambientOrb2"></div>
+    <div class="orb orb-accent" id="ambientOrb3"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Layout Adaptativo: Mobile (Coluna + Dock Inferior) / Tablet (Sidebar Glass + Área Ampla) -->
+  <div class="app-layout">
+    <!-- SIDEBAR RAIL PARA TABLET E TELAS LARGAS (>= 840px) -->
+    <aside class="tablet-sidebar glass-panel" aria-label="Menu principal em tablet">
+      <div class="sidebar-brand">
+        <img src="./icon.svg" alt="" class="brand-icon-img" />
+        <div>
+          <span class="brand-name">Aura<span>Glass</span></span>
+          <small class="brand-tag">Finanças &amp; Salário</small>
+        </div>
+      </div>
+
+      <button type="button" class="btn-rail-launch" id="btnSidebarQuickAdd">
+        <span class="plus-badge">＋</span>
+        <span>Lançar Compra</span>
+      </button>
+
+      <nav class="sidebar-nav" role="navigation">
+        <button type="button" class="rail-nav-btn active" data-nav="dashboard">
+          <span class="nav-ico">📊</span>
+          <span>Visão Geral</span>
+        </button>
+        <button type="button" class="rail-nav-btn" data-nav="transactions">
+          <span class="nav-ico">🧾</span>
+          <span>Extrato &amp; Busca</span>
+        </button>
+        <button type="button" class="rail-nav-btn" data-nav="salary">
+          <span class="nav-ico">💰</span>
+          <span>Salário &amp; Fixos</span>
+        </button>
+        <button type="button" class="rail-nav-btn" data-nav="advisor">
+          <span class="nav-ico">✨</span>
+          <span>Gemini IA</span>
+        </button>
+        <button type="button" class="rail-nav-btn" data-nav="settings">
+          <span class="nav-ico">⚙️</span>
+          <span>Ajustes &amp; Sync</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer glass-inset">
+        <div class="sidebar-mini-row">
+          <span>Ritmo Diário Seguro</span>
+          <strong id="sidebarSafeDaily">R$ 0,00</strong>
+        </div>
+        <div class="sidebar-mini-row">
+          <span>Próx. Salário</span>
+          <strong id="sidebarNextPayday">—</strong>
+        </div>
+      </div>
+    </aside>
+
+    <!-- COLUNA PRINCIPAL DE CONTEÚDO -->
+    <div class="workspace-column">
+      <!-- TOP BAR LIQUID GLASS -->
+      <header class="top-header glass-panel">
+        <div class="mobile-brand">
+          <img src="./icon.svg" alt="" class="brand-icon-sm" />
+          <div>
+            <h1 class="brand-title">Aura<span>Glass</span></h1>
+          </div>
+        </div>
+
+        <!-- Seletor de Mês -->
+        <div class="month-switcher glass-pill" role="group" aria-label="Navegar entre meses">
+          <button type="button" class="month-arrow" id="btnPrevMonth" aria-label="Mês anterior">‹</button>
+          <button type="button" class="month-current" id="btnCurrentMonth" title="Toque para voltar ao mês atual">
+            <span id="currentMonthLabel">Novembro 2026</span>
+          </button>
+          <button type="button" class="month-arrow" id="btnNextMonth" aria-label="Próximo mês">›</button>
+        </div>
+
+        <!-- Ações Rápidas do Topo -->
+        <div class="top-actions">
+          <button type="button" class="icon-pill glass-pill" id="btnToggleDiscrete" title="Modo Discreto (ocultar valores em público)" aria-label="Alternar modo discreto">
+            <span id="discreteIcon">👁️</span>
+          </button>
+          <button type="button" class="status-pill glass-pill" id="btnHeaderGemini" title="Configurar ou abrir Consultor Gemini IA">
+            <span class="status-dot" id="geminiHeaderDot"></span>
+            <span class="hide-xs">IA</span>
+            <span>✨</span>
+          </button>
+          <button type="button" class="icon-pill glass-pill mobile-only-btn" id="btnHeaderSettings" title="Ajustes, Backup e Sincronização" aria-label="Abrir ajustes">
+            ⚙️
+          </button>
+        </div>
+      </header>
+
+      <!-- ÁREA ROLÁVEL DAS TELAS -->
+      <main class="views-scroll-area" id="mainScrollArea">
+        <!-- ================================================================ -->
+        <!-- VIEW 1: DASHBOARD / VISÃO GERAL                                  -->
+        <!-- ================================================================ -->
+        <section class="app-view active" id="view-dashboard">
+          <!-- Banner Inicial de Boas-Vindas (apenas enquanto sem salário e sem lançamentos) -->
+          <div class="onboarding-card glass-panel hidden" id="onboardingBanner">
+            <div class="onboarding-text">
+              <span class="eyebrow-badge">🚀 Pronto para celular e tablet</span>
+              <h2>Comece configurando seu Salário ou explore com um exemplo</h2>
+              <p>Acompanhe quanto sobra do salário em tempo real, lance compras em 3 segundos na fila do caixa e peça análises completas para sua API Gemini.</p>
+            </div>
+            <div class="onboarding-actions">
+              <button type="button" class="btn-primary-glow" id="btnOnboardSalary">💰 Informar Meu Salário</button>
+              <button type="button" class="btn-glass-secondary" id="btnLoadDemoBanner">✨ Testar com Dados de Exemplo</button>
+            </div>
+          </div>
+
+          <!-- HERO CARD: TERMÔMETRO DO SALÁRIO & SALDO LIVRE -->
+          <div class="hero-salary-card glass-panel">
+            <div class="hero-top-grid">
+              <div class="hero-balance-block">
+                <div class="hero-label-row">
+                  <span class="hero-label">Saldo Livre Real do Mês</span>
+                  <span class="health-pill" id="heroHealthBadge">Equilibrado</span>
+                </div>
+                <div class="hero-main-amount" id="heroFreeBalance">R$ 0,00</div>
+                <p class="hero-sub-cash" id="heroCashSubtitle">Disponível já descontando contas fixas pendentes</p>
+              </div>
+
+              <div class="hero-income-outflow">
+                <button type="button" class="mini-kpi-box glass-inset interactive-box" id="btnHeroSalaryShortcut" title="Editar Salário e Rendas">
+                  <span class="kpi-tag income-tag">↑ Salário + Rendas</span>
+                  <strong class="kpi-val" id="heroTotalIncome">R$ 0,00</strong>
+                  <small class="kpi-hint">Toque p/ ajustar salário ›</small>
+                </button>
+                <div class="mini-kpi-box glass-inset">
+                  <span class="kpi-tag expense-tag">↓ Gastos + Fixos</span>
+                  <strong class="kpi-val" id="heroTotalCommitted">R$ 0,00</strong>
+                  <small class="kpi-hint" id="heroVariableHint">Compras: R$ 0,00</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Barra Líquida de Comprometimento do Salário -->
+            <div class="salary-meter-block">
+              <div class="meter-labels">
+                <span id="heroMeterText">0% da renda comprometida</span>
+                <span id="heroRemainingPct">100% livre</span>
+              </div>
+              <div class="liquid-progress-track">
+                <div class="liquid-progress-fill" id="heroProgressFill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- 3 Pílulas Práticas do Dia a Dia -->
+            <div class="daily-metrics-strip">
+              <div class="daily-chip glass-inset">
+                <span class="d-label">Ritmo Seguro / Dia</span>
+                <strong class="d-val accent-emerald" id="statSafeDaily">R$ 0,00</strong>
+                <small class="d-sub" id="statPaydayCountdown">Próximo salário</small>
+              </div>
+              <div class="daily-chip glass-inset">
+                <span class="d-label">Gasto Hoje</span>
+                <strong class="d-val" id="statSpentToday">R$ 0,00</strong>
+                <small class="d-sub" id="statTodayVsSafe">No limite diário</small>
+              </div>
+              <div class="daily-chip glass-inset">
+                <span class="d-label">Sua Hora Vale</span>
+                <strong class="d-val accent-cyan" id="statHourlyRate">R$ 0,00/h</strong>
+                <small class="d-sub" id="statWorkHoursLabel">Base mensal</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAIXA DE LANÇAMENTO RELÂMPAGO EM 1 TOQUE (PRÁTICO NO CELULAR) -->
+          <div class="quick-strip-section">
+            <div class="section-header-compact">
+              <h3>⚡ Lançamento Rápido em Tempo Real</h3>
+              <button type="button" class="text-link-btn" id="btnOpenFullQuickModal">+ Teclado Completo</button>
+            </div>
+            <div class="quick-presets-scroll" id="quickPresetsBar">
+              <!-- Preenchido dinamicamente pelo app.js: Voz, Foto Cupom IA + Atalhos 1-toque -->
+            </div>
+          </div>
+
+          <!-- BENTO GRID ADAPTATIVO (1 COLUNA CELULAR / 2 COLUNAS TABLET) -->
+          <div class="bento-grid">
+            <!-- Card A: Anatomia do Salário & Regra 50-30-20 -->
+            <article class="bento-card glass-panel">
+              <div class="card-head">
+                <div>
+                  <h3>💰 Divisão do Salário</h3>
+                  <p class="card-sub">Para onde está indo sua renda mensal e meta 50/30/20</p>
+                </div>
+                <button type="button" class="chip-action-btn" data-goto="salary">Gerenciar</button>
+              </div>
+              <div id="dashboardAnatomyHost"></div>
+              <div class="rule-bars-list" id="dashboardRule503020Host"></div>
+            </article>
+
+            <!-- Card B: Donut de Categorias -->
+            <article class="bento-card glass-panel">
+              <div class="card-head">
+                <div>
+                  <h3>🍩 Gastos por Categoria</h3>
+                  <p class="card-sub">Toque em uma categoria para filtrar no extrato</p>
+                </div>
+                <button type="button" class="chip-action-btn" data-goto="advisor">Pedir Análise IA ✨</button>
+              </div>
+              <div class="donut-and-legend">
+                <div id="dashboardDonutHost"></div>
+                <div class="cat-mini-list" id="dashboardCategoryList"></div>
+              </div>
+            </article>
+
+            <!-- Card C: Evolução Diária de Compras -->
+            <article class="bento-card glass-panel">
+              <div class="card-head">
+                <div>
+                  <h3>📈 Ritmo Diário no Mês</h3>
+                  <p class="card-sub">Compras por dia vs linha saudável do salário</p>
+                </div>
+              </div>
+              <div id="dashboardDailyChartHost"></div>
+            </article>
+
+            <!-- Card D: Contas Fixas Pendentes & Alertas de Teto -->
+            <article class="bento-card glass-panel">
+              <div class="card-head">
+                <div>
+                  <h3>🔔 Contas Fixas &amp; Alertas</h3>
+                  <p class="card-sub">Vencimentos do mês e tetos de orçamento</p>
+                </div>
+                <button type="button" class="chip-action-btn" id="btnQuickAddBill">+ Conta Fixa</button>
+              </div>
+              <div id="dashboardAlertsHost" class="alerts-stack"></div>
+            </article>
+
+            <!-- Card E: Últimas Compras Lançadas (Largura Total no Tablet) -->
+            <article class="bento-card bento-span-full glass-panel">
+              <div class="card-head">
+                <div>
+                  <h3>🕒 Últimos Lançamentos</h3>
+                  <p class="card-sub">Toque em qualquer item para editar ou excluir</p>
+                </div>
+                <button type="button" class="chip-action-btn" data-goto="transactions">Ver Extrato Completo ›</button>
+              </div>
+              <div id="dashboardRecentList" class="tx-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- VIEW 2: EXTRATO COMPLETO & FILTROS                               -->
+        <!-- ================================================================ -->
+        <section class="app-view" id="view-transactions">
+          <div class="view-top-banner glass-panel">
+            <div class="view-title-row">
+              <div>
+                <h2>🧾 Extrato &amp; Movimentações</h2>
+                <p class="card-sub">Pesquise compras, filtre por cartão/Pix e exporte seu mês</p>
+              </div>
+              <div class="row-actions">
+                <button type="button" class="btn-glass-secondary btn-sm" id="btnExportCsvView">📥 CSV Excel</button>
+                <button type="button" class="btn-primary-glow btn-sm" id="btnTxNewEntry">＋ Lançar</button>
+              </div>
+            </div>
+
+            <div class="filters-grid">
+              <div class="search-input-wrap glass-inset">
+                <span>🔍</span>
+                <input type="search" id="txSearchInput" placeholder="Buscar mercado, uber, farmácia..." autocomplete="off" />
+              </div>
+
+              <div class="segmented-pills glass-inset" id="txTypePills">
+                <button type="button" class="seg-btn active" data-txtype="all">Todos</button>
+                <button type="button" class="seg-btn" data-txtype="expense">Saídas</button>
+                <button type="button" class="seg-btn" data-txtype="income">Entradas</button>
+              </div>
+
+              <select id="txCategoryFilter" class="glass-select" aria-label="Filtrar por categoria">
+                <option value="all">Todas as Categorias</option>
+              </select>
+
+              <select id="txMethodFilter" class="glass-select" aria-label="Filtrar por pagamento">
+                <option value="all">Todos os Pagamentos</option>
+              </select>
+            </div>
+
+            <div class="filter-summary-strip glass-inset">
+              <span id="txFilterCount">0 lançamentos</span>
+              <div class="filter-sums">
+                <span class="sum-in" id="txFilterIn">+ R$ 0,00</span>
+                <span class="sum-out" id="txFilterOut">- R$ 0,00</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="fullTransactionsList" class="tx-grouped-container"></div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- VIEW 3: SALÁRIO, CONTAS FIXAS, ORÇAMENTOS, CARTÕES E METAS       -->
+        <!-- ================================================================ -->
+        <section class="app-view" id="view-salary">
+          <div class="bento-grid">
+            <!-- Painel 1: Configuração do Salário e Renda -->
+            <article class="bento-card glass-panel">
+              <div class="card-head">
+                <div>
+                  <h3>💰 Meu Salário &amp; Renda Mensal</h3>
+                  <p class="card-sub">Base automática para todos os meses + cálculo do valor da sua hora</p>
+                </div>
+                <button type="button" class="btn-glass-secondary btn-sm" id="btnAddExtraIncome">＋ Renda Extra / Bônus</button>
+              </div>
+
+              <form id="salaryForm" class="glass-form">
+                <div class="form-row-2">
+                  <label class="field-label">
+                    <span>Salário Líquido Mensal (R$)</span>
+                    <input type="number" step="0.01" min="0" id="inpSalaryBase" class="glass-input" placeholder="Ex: 4500.00" />
+                  </label>
+                  <label class="field-label">
+                    <span>Vale / Adiantamento (R$)</span>
+                    <input type="number" step="0.01" min="0" id="inpSalaryAdvance" class="glass-input" placeholder="Opcional (ex: 1200)" />
+                  </label>
+                </div>
+
+                <div class="form-row-3">
+                  <label class="field-label">
+                    <span>Benefício VR / VA (R$)</span>
+                    <input type="number" step="0.01" min="0" id="inpSalaryVR" class="glass-input" placeholder="Ex: 650.00" />
+                  </label>
+                  <label class="field-label">
+                    <span>Dia do Pagamento</span>
+                    <input type="number" min="1" max="31" id="inpSalaryPayday" class="glass-input" placeholder="5" />
+                  </label>
+                  <label class="field-label">
+                    <span>Horas Trab. / Mês</span>
+                    <input type="number" min="10" max="400" id="inpSalaryHours" class="glass-input" placeholder="220" />
+                  </label>
+                </div>
+
+                <label class="checkbox-row glass-inset">
+                  <input type="checkbox" id="chkIncludeVR" checked />
+                  <span>Somar o saldo de VR/VA na receita mensal disponível</span>
+                </label>
+
+                <div class="salary-calc-preview glass-inset" id="salaryCalcPreview">
+                  <!-- Resumo instantâneo da hora trabalhada e renda total -->
+                </div>
+
+                <button type="submit" class="btn-primary-glow full-w">Salvar Configuração de Salário</button>
+              </form>
+            </article>
+
+            <!-- Painel 2: Contas Fixas & Assinaturas -->
+            <article class="bento-card glass-panel">
+              <div class="card-head">
+                <div>
+                  <h3>📌 Contas Fixas &amp; Assinaturas</h3>
+                  <p class="card-sub">Já reservadas do seu salário antes do gasto livre diário</p>
+                </div>
+                <button type="button" class="btn-primary-glow btn-sm" id="btnOpenFixedModal">＋ Nova Fixa</button>
+              </div>
+
+              <div class="fixed-kpi-bar glass-inset" id="fixedSummaryStrip"></div>
+              <div class="fixed-bills-list" id="fixedBillsContainer"></div>
+            </article>
+
+            <!-- Painel 3: Cartões de Crédito & Projeção de Parcelas Futuras -->
+            <article class="bento-card glass-panel">
+              <div class="card-head">
+                <div>
+                  <h3>💳 Cartões &amp; Parcelas Futuras</h3>
+                  <p class="card-sub">Quanto dos próximos salários já está comprometido com parcelas</p>
+                </div>
+                <button type="button" class="btn-glass-secondary btn-sm" id="btnOpenCardModal">＋ Cartão</button>
+              </div>
+
+              <div id="cardsListContainer" class="cards-mini-stack"></div>
+              <h4 class="sub-section-title">Projeção de Parcelas (6 Meses)</h4>
+              <div id="installmentsChartHost"></div>
+            </article>
+
+            <!-- Painel 4: Metas & Reserva de Emergência -->
+            <article class="bento-card glass-panel">
+              <div class="card-head">
+                <div>
+                  <h3>🎯 Caixinhas &amp; Metas</h3>
+                  <p class="card-sub">Separe uma parte do salário para seus objetivos</p>
+                </div>
+                <button type="button" class="btn-primary-glow btn-sm" id="btnOpenGoalModal">＋ Nova Meta</button>
+              </div>
+
+              <div id="goalsListContainer" class="goals-stack"></div>
+            </article>
+
+            <!-- Painel 5: Tetos Mensais por Categoria -->
+            <article class="bento-card bento-span-full glass-panel">
+              <div class="card-head">
+                <div>
+                  <h3>🛡️ Tetos de Gastos por Categoria</h3>
+                  <p class="card-sub">Defina limites mensais (0 = sem limite) para receber alertas visuais antes de estourar</p>
+                </div>
+              </div>
+              <div id="budgetsGridContainer" class="budgets-grid"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- VIEW 4: CONSULTOR FINANCEIRO GEMINI IA                           -->
+        <!-- ================================================================ -->
+        <section class="app-view" id="view-advisor">
+          <div class="ai-hero-header glass-panel">
+            <div class="ai-hero-left">
+              <div class="ai-avatar-orb">✨</div>
+              <div>
+                <h2>Consultor Financeiro Gemini IA</h2>
+                <p class="card-sub">Resumos executivos, raio-X do salário e análises personalizadas em tempo real usando sua chave Gemini.</p>
+              </div>
+            </div>
+            <div class="ai-controls-right">
+              <select id="geminiModelSelect" class="glass-select" aria-label="Modelo Gemini">
+                <option value="gemini-2.5-flash">Gemini 2.5 Flash (Rápido)</option>
+                <option value="gemini-2.5-pro">Gemini 2.5 Pro (Profundo)</option>
+                <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+              </select>
+              <button type="button" class="btn-glass-secondary btn-sm" id="btnOpenGeminiModal">
+                🔑 <span id="geminiKeyBtnLabel">Configurar API Key</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 6 Botões de Solicitação de Análise em 1 Toque -->
+          <div class="ai-presets-grid" id="aiPresetsGrid">
+            <button type="button" class="ai-preset-card glass-panel" data-aipreset="summary">
+              <span class="ai-p-ico">📊</span>
+              <div>
+                <strong>Resumo Completo do Mês</strong>
+                <small>Balanço do salário, top categorias e ritmo diário</small>
+              </div>
+            </button>
+            <button type="button" class="ai-preset-card glass-panel" data-aipreset="salary">
+              <span class="ai-p-ico">💰</span>
+              <div>
+                <strong>Raio-X do Meu Salário</strong>
+                <small>Regra 50/30/20 e horas de trabalho por área</small>
+              </div>
+            </button>
+            <button type="button" class="ai-preset-card glass-panel" data-aipreset="savings">
+              <span class="ai-p-ico">✂️</span>
+              <div>
+                <strong>Onde Posso Economizar?</strong>
+                <small>Detecta excessos e calcula economia potencial</small>
+              </div>
+            </button>
+            <button type="button" class="ai-preset-card glass-panel" data-aipreset="forecast">
+              <span class="ai-p-ico">🔮</span>
+              <div>
+                <strong>Previsão até o Pagamento</strong>
+                <small>Projeção de fechamento e meta segura por dia</small>
+              </div>
+            </button>
+            <button type="button" class="ai-preset-card glass-panel" data-aipreset="credit">
+              <span class="ai-p-ico">💳</span>
+              <div>
+                <strong>Diagnóstico de Parcelas</strong>
+                <small>Impacto do cartão sobre os próximos salários</small>
+              </div>
+            </button>
+            <button type="button" class="ai-preset-card glass-panel" data-aipreset="actionplan">
+              <span class="ai-p-ico">🎯</span>
+              <div>
+                <strong>Plano p/ Metas &amp; Reserva</strong>
+                <small>Estratégia prática para guardar todo mês</small>
+              </div>
+            </button>
+          </div>
+
+          <!-- Área de Conversa & Respostas Gemini -->
+          <div class="ai-chat-panel glass-panel">
+            <div class="ai-chat-toolbar">
+              <span class="chat-context-tag" id="aiContextMonthBadge">Contexto: Mês Atual</span>
+              <div class="row-actions">
+                <button type="button" class="text-link-btn" id="btnSaveLastAiReport">📌 Salvar Última Análise</button>
+                <button type="button" class="text-link-btn" id="btnClearAiChat">Limpar Chat</button>
+              </div>
+            </div>
+
+            <div class="ai-messages-stream" id="aiMessagesStream">
+              <div class="ai-welcome-empty">
+                <p>Toque em um dos <strong>6 cartões acima</strong> para gerar uma análise imediata do seu mês ou faça qualquer pergunta abaixo sobre seus gastos e salário!</p>
+              </div>
+            </div>
+
+            <form id="aiChatForm" class="ai-input-bar glass-inset">
+              <input
+                type="text"
+                id="aiCustomInput"
+                placeholder="Pergunte algo (ex: Posso parcelar uma compra de R$ 900 em 6x sem apertar meu salário?)"
+                autocomplete="off"
+              />
+              <button type="submit" class="btn-primary-glow btn-send-ai" id="btnSendAi">Enviar ✨</button>
+            </form>
+          </div>
+
+          <!-- Histórico de Resumos Salvos -->
+          <div class="saved-reports-box glass-panel" id="savedReportsWrapper">
+            <h3>📌 Resumos &amp; Análises Salvas</h3>
+            <div id="savedReportsList" class="saved-reports-list"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- VIEW 5: AJUSTES, API, BACKUP & SINCRONIZAÇÃO CELULAR / TABLET    -->
+        <!-- ================================================================ -->
+        <section class="app-view" id="view-settings">
+          <div class="bento-grid">
+            <!-- Gemini API -->
+            <article class="bento-card glass-panel">
+              <div class="card-head">
+                <div>
+                  <h3>🔑 API Google Gemini</h3>
+                  <p class="card-sub">Sua chave fica salva exclusivamente no navegador deste aparelho</p>
+                </div>
+              </div>
+              <p class="helper-paragraph">
+                Com sua chave Gemini ativa, você desbloqueia <strong>Resumos Financeiros</strong>, <strong>Consultor por Chat</strong> e <strong>Leitura de Cupom Fiscal por Foto 📷</strong>.
+              </p>
+              <div class="row-actions wrap-gap">
+                <button type="button" class="btn-primary-glow" id="btnSettingsOpenGemini">Configurar / Testar Chave Gemini</button>
+                <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="btn-glass-secondary">Obter Chave no Google AI Studio ↗</a>
+              </div>
+            </article>
+
+            <!-- Backup & Planilhas -->
+            <article class="bento-card glass-panel">
+              <div class="card-head">
+                <div>
+                  <h3>📦 Backup &amp; Exportação</h3>
+                  <p class="card-sub">Transfira facilmente entre celular e tablet ou abra no Excel</p>
+                </div>
+              </div>
+              <div class="settings-btn-stack">
+                <button type="button" class="btn-glass-secondary full-w" id="btnExportJson">⬇️ Baixar Backup Completo (.json)</button>
+                <label class="btn-glass-secondary full-w file-label-btn">
+                  ⬆️ Restaurar Backup (.json)
+                  <input type="file" id="inpImportJson" accept=".json,application/json" hidden />
+                </label>
+                <button type="button" class="btn-glass-secondary full-w" id="btnExportCsvAll">📊 Exportar Extrato Completo (.csv Excel)</button>
+              </div>
+            </article>
+
+            <!-- Sincronização em Tempo Real Celular <-> Tablet (Firebase) -->
+            <article class="bento-card glass-panel">
+              <div class="card-head">
+                <div>
+                  <h3>☁️ Sincronização Celular ↔ Tablet</h3>
+                  <p class="card-sub">Opcional: conecte seu Firebase Firestore para sincronizar em tempo real</p>
+                </div>
+                <span class="health-pill" id="cloudSyncStatusBadge">Offline / Local</span>
+              </div>
+              <div class="glass-form">
+                <label class="field-label">
+                  <span>Código Secreto Pessoal de Sincronização</span>
+                  <input type="text" id="inpCloudCode" class="glass-input" placeholder="Ex: danilo-financas-2026" />
+                </label>
+                <label class="field-label">
+                  <span>Configuração Firebase (JSON ou objeto firebaseConfig)</span>
+                  <textarea id="inpFirebaseConfig" rows="4" class="glass-textarea" placeholder='{"apiKey":"...","projectId":"..."}'></textarea>
+                </label>
+                <div class="row-actions">
+                  <button type="button" class="btn-primary-glow" id="btnConnectCloud">Conectar Sincronização</button>
+                  <button type="button" class="btn-glass-secondary" id="btnDisconnectCloud">Desconectar</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Dados de Exemplo & Limpeza -->
+            <article class="bento-card glass-panel">
+              <div class="card-head">
+                <div>
+                  <h3>🛠️ Instalar App &amp; Gerenciar Dados</h3>
+                  <p class="card-sub">Dica: no Safari (iPhone/iPad) ou Chrome (Android), use "Adicionar à Tela de Início"</p>
+                </div>
+              </div>
+              <div class="settings-btn-stack">
+                <button type="button" class="btn-glass-secondary full-w" id="btnSettingsLoadDemo">✨ Carregar Dados de Demonstração</button>
+                <button type="button" class="btn-danger-glass full-w" id="btnResetAllData">🗑️ Apagar Todos os Lançamentos deste Aparelho</button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- DOCK FLUTUANTE INFERIOR MOBILE (< 840px) -->
+  <nav class="mobile-bottom-dock glass-panel" aria-label="Navegação principal">
+    <button type="button" class="dock-btn active" data-nav="dashboard">
+      <span class="dock-ico">📊</span>
+      <span class="dock-lbl">Início</span>
+    </button>
+    <button type="button" class="dock-btn" data-nav="transactions">
+      <span class="dock-ico">🧾</span>
+      <span class="dock-lbl">Extrato</span>
+    </button>
+
+    <button type="button" class="dock-fab-add" id="btnMobileFabAdd" aria-label="Lançar nova compra ou receita">
+      <span>＋</span>
+    </button>
+
+    <button type="button" class="dock-btn" data-nav="salary">
+      <span class="dock-ico">💰</span>
+      <span class="dock-lbl">Salário</span>
+    </button>
+    <button type="button" class="dock-btn" data-nav="advisor">
+      <span class="dock-ico">✨</span>
+      <span class="dock-lbl">Gemini IA</span>
+    </button>
+  </nav>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 1: LANÇAMENTO ULTRARRÁPIDO EM TEMPO REAL (TECLADO GLASS + VOZ/IA) -->
+  <!-- ====================================================================== -->
+  <div class="modal-backdrop hidden" id="modalQuickEntry" role="dialog" aria-modal="true" aria-labelledby="quickModalTitle">
+    <div class="modal-sheet quick-entry-sheet glass-panel">
+      <div class="sheet-handle" aria-hidden="true"></div>
+
+      <div class="modal-top-bar">
+        <h3 id="quickModalTitle">⚡ Novo Lançamento</h3>
+        <button type="button" class="btn-close-circle" data-close="modalQuickEntry" aria-label="Fechar">✕</button>
+      </div>
+
+      <!-- Barra Inteligente: Voz + Foto Cupom Gemini + Texto Natural -->
+      <div class="smart-capture-bar glass-inset">
+        <button type="button" class="smart-cap-btn" id="btnVoiceCapture" title="Falar compra pelo microfone">
+          🎙️ <span>Voz</span>
+        </button>
+        <label class="smart-cap-btn" title="Fotografar cupom ou nota fiscal com Gemini IA">
+          📷 <span>Cupom IA</span>
+          <input type="file" id="inpReceiptPhoto" accept="image/*" capture="environment" hidden />
+        </label>
+        <input
+          type="text"
+          id="inpNaturalSmart"
+          class="smart-text-input"
+          placeholder="Ex: Mercado 148,90 crédito 2x"
+          autocomplete="off"
+        />
+        <button type="button" class="smart-parse-btn" id="btnApplyNaturalText" title="Preencher automaticamente">✨</button>
+      </div>
+
+      <!-- Seletor Saída vs Entrada -->
+      <div class="entry-type-toggle glass-inset">
+        <button type="button" class="etype-btn active expense" id="btnTypeExpense">↓ Compra / Gasto</button>
+        <button type="button" class="etype-btn income" id="btnTypeIncome">↑ Renda / Extra</button>
+      </div>
+
+      <!-- Visor Grande de Valor + Equivalência em Horas de Trabalho -->
+      <div class="amount-display-box glass-inset">
+        <div class="amount-main-line">
+          <span class="currency-prefix">R$</span>
+          <input
+            type="text"
+            inputmode="none"
+            id="entryAmountDisplay"
+            class="amount-giant-input"
+            value="0,00"
+            readonly
+            aria-label="Valor em reais"
+          />
+          <button type="button" class="btn-ToggleKeyboard" id="btnClearAmount" title="Zerar valor">C</button>
+        </div>
+        <div class="amount-meta-line">
+          <span id="entryWorkHoursHint">Digite os números (ex: 2590 = R$ 25,90)</span>
+          <span id="entryInstallmentPreview"></span>
+        </div>
+      </div>
+
+      <!-- Teclado Tátil Glass (Super Rápido com o Polegar no Celular) -->
+      <div class="glass-numpad" id="quickNumpad">
+        <button type="button" class="num-key" data-key="1">1</button>
+        <button type="button" class="num-key" data-key="2">2</button>
+        <button type="button" class="num-key" data-key="3">3</button>
+        <button type="button" class="num-key quick-add-key" data-addcents="1000">+10</button>
+
+        <button type="button" class="num-key" data-key="4">4</button>
+        <button type="button" class="num-key" data-key="5">5</button>
+        <button type="button" class="num-key" data-key="6">6</button>
+        <button type="button" class="num-key quick-add-key" data-addcents="5000">+50</button>
+
+        <button type="button" class="num-key" data-key="7">7</button>
+        <button type="button" class="num-key" data-key="8">8</button>
+        <button type="button" class="num-key" data-key="9">9</button>
+        <button type="button" class="num-key back-key" data-key="BACK">⌫</button>
+
+        <button type="button" class="num-key" data-key="00">00</button>
+        <button type="button" class="num-key" data-key="0">0</button>
+        <button type="button" class="num-key quick-add-key" data-addcents="10000">+100</button>
+        <button type="button" class="num-key ok-scroll-key" id="btnToggleNumpadCompact" title="Recolher/mostrar teclado">⌨️</button>
+      </div>
+
+      <!-- Categorias em Pílulas Deslizantes -->
+      <div class="quick-field-group">
+        <span class="mini-group-label">Categoria</span>
+        <div class="chips-horizontal" id="entryCategoryChips"></div>
+      </div>
+
+      <!-- Forma de Pagamento -->
+      <div class="quick-field-group" id="paymentMethodSection">
+        <span class="mini-group-label">Pagamento</span>
+        <div class="chips-horizontal" id="entryMethodChips"></div>
+      </div>
+
+      <!-- Opções Extras de Cartão de Crédito e Parcelamento (exibido apenas quando Crédito selecionado) -->
+      <div class="credit-extra-row glass-inset hidden" id="creditOptionsRow">
+        <label class="field-label compact">
+          <span>Cartão</span>
+          <select id="entryCardSelect" class="glass-select"></select>
+        </label>
+        <label class="field-label compact">
+          <span>Parcelas</span>
+          <select id="entryInstallmentsSelect" class="glass-select">
+            <option value="1">À vista (1x)</option>
+            <option value="2">2x sem juros</option>
+            <option value="3">3x</option>
+            <option value="4">4x</option>
+            <option value="5">5x</option>
+            <option value="6">6x</option>
+            <option value="8">8x</option>
+            <option value="10">10x</option>
+            <option value="12">12x</option>
+            <option value="18">18x</option>
+            <option value="24">24x</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Descrição Opcional + Data -->
+      <div class="desc-date-row">
+        <input
+          type="text"
+          id="entryDescription"
+          class="glass-input"
+          placeholder="Descrição opcional (ex: Pão de Açúcar, Almoço...)"
+          list="pastDescriptionsList"
+        />
+        <datalist id="pastDescriptionsList"></datalist>
+        <input type="date" id="entryDate" class="glass-input date-compact" />
+      </div>
+
+      <!-- Ações Finais -->
+      <div class="modal-footer-actions">
+        <button type="button" class="btn-danger-glass hidden" id="btnDeleteTxModal">Excluir</button>
+        <button type="button" class="btn-primary-glow full-w btn-lg-save" id="btnSaveEntry">
+          Salvar Lançamento ✓
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 2: CONFIGURAR CHAVE DA API GEMINI                                -->
+  <!-- ====================================================================== -->
+  <div class="modal-backdrop hidden" id="modalGeminiKey" role="dialog" aria-modal="true">
+    <div class="modal-sheet compact-sheet glass-panel">
+      <div class="modal-top-bar">
+        <h3>🔑 Configurar API Google Gemini</h3>
+        <button type="button" class="btn-close-circle" data-close="modalGeminiKey">✕</button>
+      </div>
+      <p class="helper-paragraph">
+        Insira sua chave de API do Google Gemini (AI Studio) para solicitar resumos mensais, análises do seu salário e escanear cupons fiscais. Sua chave permanece salva apenas localmente neste aparelho.
+      </p>
+      <div class="glass-form">
+        <label class="field-label">
+          <span>Sua Gemini API Key</span>
+          <input type="password" id="inpGeminiApiKey" class="glass-input" placeholder="AIzaSy..." autocomplete="off" />
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="chkShowGeminiKey" />
+          <span>Mostrar caracteres da chave</span>
+        </label>
+        <div id="geminiTestFeedback" class="feedback-banner hidden"></div>
+        <div class="row-actions">
+          <button type="button" class="btn-glass-secondary" id="btnTestGeminiKey">⚡ Testar Conexão</button>
+          <button type="button" class="btn-primary-glow full-w" id="btnSaveGeminiKey">Salvar Chave API</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 3: NOVA CONTA FIXA / ASSINATURA                                  -->
+  <!-- ====================================================================== -->
+  <div class="modal-backdrop hidden" id="modalFixedBill" role="dialog" aria-modal="true">
+    <div class="modal-sheet compact-sheet glass-panel">
+      <div class="modal-top-bar">
+        <h3>📌 Conta Fixa ou Assinatura</h3>
+        <button type="button" class="btn-close-circle" data-close="modalFixedBill">✕</button>
+      </div>
+      <form id="fixedBillForm" class="glass-form">
+        <label class="field-label">
+          <span>Nome da Conta</span>
+          <input type="text" id="inpBillName" class="glass-input" placeholder="Ex: Aluguel, Energia, Internet, Netflix" required />
+        </label>
+        <div class="form-row-2">
+          <label class="field-label">
+            <span>Valor Mensal (R$)</span>
+            <input type="number" step="0.01" min="0.01" id="inpBillAmount" class="glass-input" placeholder="150.00" required />
+          </label>
+          <label class="field-label">
+            <span>Dia do Vencimento</span>
+            <input type="number" min="1" max="31" id="inpBillDueDay" class="glass-input" value="10" required />
+          </label>
+        </div>
+        <label class="field-label">
+          <span>Categoria</span>
+          <select id="inpBillCategory" class="glass-select"></select>
+        </label>
+        <button type="submit" class="btn-primary-glow full-w">Salvar Conta Fixa</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 4: NOVA META / CAIXINHA                                          -->
+  <!-- ====================================================================== -->
+  <div class="modal-backdrop hidden" id="modalGoal" role="dialog" aria-modal="true">
+    <div class="modal-sheet compact-sheet glass-panel">
+      <div class="modal-top-bar">
+        <h3>🎯 Nova Meta ou Reserva</h3>
+        <button type="button" class="btn-close-circle" data-close="modalGoal">✕</button>
+      </div>
+      <form id="goalForm" class="glass-form">
+        <div class="form-row-2">
+          <label class="field-label">
+            <span>Nome da Meta</span>
+            <input type="text" id="inpGoalName" class="glass-input" placeholder="Ex: Reserva de Emergência" required />
+          </label>
+          <label class="field-label">
+            <span>Ícone</span>
+            <select id="inpGoalIcon" class="glass-select">
+              <option value="🛡️">🛡️ Reserva</option>
+              <option value="✈️">✈️ Viagem</option>
+              <option value="🚗">🚗 Veículo</option>
+              <option value="🏠">🏠 Casa / Imóvel</option>
+              <option value="📱">📱 Eletrônico</option>
+              <option value="🎓">🎓 Estudos</option>
+              <option value="💎">💎 Investimento</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label class="field-label">
+            <span>Valor Alvo (R$)</span>
+            <input type="number" step="0.01" min="1" id="inpGoalTarget" class="glass-input" placeholder="10000.00" required />
+          </label>
+          <label class="field-label">
+            <span>Já Guardado (R$)</span>
+            <input type="number" step="0.01" min="0" id="inpGoalInitial" class="glass-input" value="0" />
+          </label>
+        </div>
+        <button type="submit" class="btn-primary-glow full-w">Criar Meta</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 5: NOVO CARTÃO DE CRÉDITO                                        -->
+  <!-- ====================================================================== -->
+  <div class="modal-backdrop hidden" id="modalCard" role="dialog" aria-modal="true">
+    <div class="modal-sheet compact-sheet glass-panel">
+      <div class="modal-top-bar">
+        <h3>💳 Cadastrar Cartão de Crédito</h3>
+        <button type="button" class="btn-close-circle" data-close="modalCard">✕</button>
+      </div>
+      <form id="cardForm" class="glass-form">
+        <label class="field-label">
+          <span>Nome do Cartão</span>
+          <input type="text" id="inpCardName" class="glass-input" placeholder="Ex: Nubank, Itaú, Inter" required />
+        </label>
+        <div class="form-row-3">
+          <label class="field-label">
+            <span>Limite (R$)</span>
+            <input type="number" step="1" min="100" id="inpCardLimit" class="glass-input" placeholder="5000" required />
+          </label>
+          <label class="field-label">
+            <span>Dia Fechamento</span>
+            <input type="number" min="1" max="31" id="inpCardClosing" class="glass-input" value="25" required />
+          </label>
+          <label class="field-label">
+            <span>Dia Vencimento</span>
+            <input type="number" min="1" max="31" id="inpCardDue" class="glass-input" value="5" required />
+          </label>
+        </div>
+        <button type="submit" class="btn-primary-glow full-w">Salvar Cartão</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST DE CONFIRMAÇÃO COM OPÇÃO DESFAZER -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
