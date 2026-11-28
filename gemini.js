@@ -1,5 +1,5 @@
 // ============================================================================
-// AURA GLASS FINANÇAS — INTEGRAÇÃO COM GOOGLE GEMINI API (ANÁLISES, CHAT & VISÃO)
+// AURA FINANÇAS — INTEGRAÇÃO COM GOOGLE GEMINI API (ANÁLISES, CHAT & VISÃO)
 // ============================================================================
 
 import {
@@ -87,7 +87,7 @@ export async function testGeminiConnection(apiKey, model = 'gemini-2.5-flash') {
   const result = await callGeminiEndpoint({
     apiKey,
     model,
-    contents: [{ role: 'user', parts: [{ text: 'Responda apenas: Conexão Aura Glass ativa!' }] }],
+    contents: [{ role: 'user', parts: [{ text: 'Responda apenas: Conexão Aura Finanças ativa!' }] }],
     generationConfig: { maxOutputTokens: 30, temperature: 0.1 }
   });
   return result;
@@ -134,7 +134,7 @@ export function buildFinancialContextPrompt(state, snapshot) {
     .map((g) => `- ${g.icon || '🎯'} ${g.name}: ${formatBRL(g.currentAmount)} de ${formatBRL(g.targetAmount)} (${Math.round(((g.currentAmount || 0) / Math.max(1, g.targetAmount)) * 100)}%)`)
     .join('\n');
 
-  return `Você é o Consultor Financeiro Pessoal Inteligente integrado ao app "Aura Glass Finanças".
+  return `Você é o Consultor Financeiro Pessoal Inteligente integrado ao app "Aura Finanças".
 Responda SEMPRE em Português do Brasil, de forma empática, direta, prática, elegante e usando os números reais do usuário abaixo.
 Use formatação Markdown limpa (títulos curtos com ###, tópicos objetivos, valores em **negrito**). Evite textos genéricos; cite categorias, valores em R$ e percentuais reais dos dados fornecidos.
 

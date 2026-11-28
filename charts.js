@@ -1,8 +1,8 @@
 // ============================================================================
-// AURA GLASS FINANÇAS — GRÁFICOS VETORIAIS LIQUID GLASS (RETINA SVG)
+// AURA FINANÇAS — GRÁFICOS VETORIAIS COM CORES SEMÂNTICAS E PROPÓSITO CLARO
 // ============================================================================
 
-import { formatBRL, formatCompactBRL, formatShortMonthLabel, shiftMonthKey } from './data.js';
+import { formatBRL, formatCompactBRL, formatShortMonthLabel, shiftMonthKey, computeSixMonthHistory } from './data.js';
 
 export function renderCategoryDonutSVG(snapshot, discrete = false) {
   const items = snapshot.categoryBreakdown.filter((c) => c.spent > 0);
@@ -12,7 +12,7 @@ export function renderCategoryDonutSVG(snapshot, discrete = false) {
     return `
       <div class="empty-chart-box">
         <div class="empty-donut-ring"></div>
-        <p>Lance sua primeira compra para visualizar a distribuição por categorias.</p>
+        <p>Lance sua primeira compra para visualizar a proporção entre Essenciais (Azul), Estilo de Vida (Âmbar) e Futuro (Esmeralda/Índigo).</p>
       </div>
     `;
   }
@@ -24,7 +24,7 @@ export function renderCategoryDonutSVG(snapshot, discrete = false) {
   const circles = items
     .map((item) => {
       const ratio = item.spent / total;
-      const dash = Math.max(1.5, ratio * circumference - 2.2);
+      const dash = Math.max(1.8, ratio * circumference - 2.4);
       const gap = circumference - dash;
       const dashOffset = -offsetAcc;
       offsetAcc += ratio * circumference;
@@ -35,12 +35,12 @@ export function renderCategoryDonutSVG(snapshot, discrete = false) {
         fill="transparent"
         stroke="${item.color}"
         stroke-width="20"
-        stroke-linecap="round"
+        stroke-linecap="butt"
         stroke-dasharray="${dash.toFixed(2)} ${gap.toFixed(2)}"
         stroke-dashoffset="${dashOffset.toFixed(2)}"
         data-cat="${item.id}"
       >
-        <title>${item.name}: ${formatBRL(item.spent, discrete)} (${(ratio * 100).toFixed(1)}%)</title>
+        <title>${item.name} (${item.bucketLabel}): ${formatBRL(item.spent, discrete)} (${(ratio * 100).toFixed(1)}%)</title>
       </circle>`;
     })
     .join('');
@@ -48,7 +48,7 @@ export function renderCategoryDonutSVG(snapshot, discrete = false) {
   return `
     <div class="donut-svg-wrap">
       <svg viewBox="0 0 190 190" class="donut-svg" role="img" aria-label="Gráfico de gastos por categoria">
-        <circle cx="95" cy="95" r="${radius}" fill="transparent" stroke="rgba(255,255,255,0.06)" stroke-width="20" />
+        <circle cx="95" cy="95" r="${radius}" fill="transparent" stroke="var(--border-subtle)" stroke-width="20" />
         <g transform="rotate(-90 95 95)">
           ${circles}
         </g>
@@ -64,12 +64,8 @@ export function renderCategoryDonutSVG(snapshot, discrete = false) {
 
 export function renderDailyPaceChartSVG(snapshot, discrete = false) {
   const { dailySeries, daysInMonth, totalIncome, totalFixed, goalsSavedThisMonth } = snapshot;
-  const maxDaily = Math.max(
-    50,
-    ...dailySeries.map((d) => d.spent)
-  );
+  const maxDaily = Math.max(50, ...dailySeries.map((d) => d.spent));
 
-  // Orçamento variável ideal disponível para o mês inteiro
   const idealVariablePool = Math.max(100, totalIncome - totalFixed - goalsSavedThisMonth);
   const maxCum = Math.max(idealVariablePool, dailySeries[dailySeries.length - 1]?.cumulative || 0, 100);
 
@@ -84,17 +80,24 @@ export function renderDailyPaceChartSVG(snapshot, discrete = false) {
   const stepX = chartW / Math.max(1, daysInMonth);
   const barW = Math.max(5, Math.min(13, stepX * 0.62));
 
+  const safePerDay = idealVariablePool / Math.max(1, daysInMonth);
+
   const bars = dailySeries
     .map((d, idx) => {
       const x = padLeft + idx * stepX + (stepX - barW) / 2;
       const barH = d.spent > 0 ? Math.max(4, (d.spent / maxDaily) * (chartH * 0.78)) : 2;
       const y = padTop + chartH - barH;
-      const fill = d.spent > 0 ? 'url(#barGradCyan)' : 'rgba(255,255,255,0.07)';
+
+      // Cor semântica por dia: Azul Safira (dentro da média diária), Âmbar (acima da média), Neutro (zero)
+      let fill = 'var(--border-subtle)';
+      if (d.spent > 0) {
+        fill = d.spent > safePerDay * 1.6 && totalIncome > 0 ? '#D97706' : '#2563EB';
+      }
       const showLabel = d.day === 1 || d.day === 5 || d.day === 10 || d.day === 15 || d.day === 20 || d.day === 25 || d.day === daysInMonth;
 
       return `
         <g class="daily-bar-group">
-          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="3.5" fill="${fill}">
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="3" fill="${fill}">
             <title>Dia ${d.day}: ${formatBRL(d.spent, discrete)} (Acumulado: ${formatBRL(d.cumulative, discrete)})</title>
           </rect>
           ${showLabel ? `<text x="${(x + barW / 2).toFixed(1)}" y="${height - 7}" text-anchor="middle" class="chart-axis-text">${d.day}</text>` : ''}
@@ -103,7 +106,6 @@ export function renderDailyPaceChartSVG(snapshot, discrete = false) {
     })
     .join('');
 
-  // Curva acumulada vs linha ideal do salário
   const pointsCum = dailySeries
     .map((d, idx) => {
       const cx = padLeft + idx * stepX + stepX / 2;
@@ -120,21 +122,16 @@ export function renderDailyPaceChartSVG(snapshot, discrete = false) {
   return `
     <div class="svg-chart-container">
       <svg viewBox="0 0 ${width} ${height}" class="pace-svg" preserveAspectRatio="none" role="img" aria-label="Evolução diária de gastos">
-        <defs>
-          <linearGradient id="barGradCyan" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95" />
-            <stop offset="100%" stop-color="#818cf8" stop-opacity="0.45" />
-          </linearGradient>
-        </defs>
-        <line x1="${padLeft}" y1="${padTop + chartH}" x2="${width - padRight}" y2="${padTop + chartH}" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
-        ${totalIncome > 0 ? `<line x1="${idealStartX.toFixed(1)}" y1="${idealStartY.toFixed(1)}" x2="${idealEndX.toFixed(1)}" y2="${idealEndY.toFixed(1)}" stroke="rgba(52, 211, 153, 0.5)" stroke-width="1.8" stroke-dasharray="5 4" />` : ''}
+        <line x1="${padLeft}" y1="${padTop + chartH}" x2="${width - padRight}" y2="${padTop + chartH}" stroke="var(--border-subtle)" stroke-width="1" />
+        ${totalIncome > 0 ? `<line x1="${idealStartX.toFixed(1)}" y1="${idealStartY.toFixed(1)}" x2="${idealEndX.toFixed(1)}" y2="${idealEndY.toFixed(1)}" stroke="#059669" stroke-width="2" stroke-dasharray="6 4" />` : ''}
         ${bars}
-        <polyline fill="none" stroke="#f472b6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${pointsCum}" opacity="0.9" />
+        <polyline fill="none" stroke="#4F46E5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${pointsCum}" />
       </svg>
       <div class="chart-legend-row">
-        <span><i class="legend-dot" style="background:#38bdf8"></i> Gasto no Dia</span>
-        <span><i class="legend-dot" style="background:#f472b6"></i> Curva Acumulada</span>
-        ${totalIncome > 0 ? `<span><i class="legend-dot" style="background:#34d399"></i> Teto Saudável do Salário</span>` : ''}
+        <span><i class="legend-dot" style="background:#2563EB"></i> Dia Controlado</span>
+        <span><i class="legend-dot" style="background:#D97706"></i> Dia Elevado</span>
+        <span><i class="legend-dot" style="background:#4F46E5"></i> Acumulado Mês</span>
+        ${totalIncome > 0 ? `<span><i class="legend-dot" style="background:#059669"></i> Linha Saudável do Salário</span>` : ''}
       </div>
     </div>
   `;
@@ -145,19 +142,19 @@ export function renderSalaryAnatomyBar(snapshot, discrete = false) {
 
   if (totalIncome <= 0) {
     return `
-      <div class="anatomy-empty glass-inset">
-        <span>Configure seu <strong>Salário Líquido</strong> para acompanhar quanto cada área consome da sua renda.</span>
+      <div class="anatomy-empty surface-inset">
+        <span>Configure seu <strong>Salário Líquido</strong> para acompanhar quanto cada área consome da sua renda mensal.</span>
       </div>
     `;
   }
 
   const cashVariable = Math.max(0, variableExpensesTotal - creditSpentMonth);
   const segments = [
-    { label: 'Contas Fixas', val: totalFixed, color: '#2dd4bf' },
-    { label: 'Compras Pix/Débito/VR', val: cashVariable, color: '#38bdf8' },
-    { label: 'Cartão de Crédito', val: creditSpentMonth, color: '#a855f7' },
-    { label: 'Metas / Guardado', val: goalsSavedThisMonth, color: '#34d399' },
-    { label: 'Saldo Livre', val: Math.max(0, freeBalanceAfterFixed), color: 'rgba(255,255,255,0.22)' }
+    { label: 'Contas Fixas (Essencial)', val: totalFixed, color: '#1D4ED8' },
+    { label: 'Compras à Vista (Pix/Déb/VR)', val: cashVariable, color: '#D97706' },
+    { label: 'Cartão de Crédito', val: creditSpentMonth, color: '#4F46E5' },
+    { label: 'Guardado em Metas', val: goalsSavedThisMonth, color: '#059669' },
+    { label: 'Saldo Livre Disponível', val: Math.max(0, freeBalanceAfterFixed), color: '#10B981' }
   ];
 
   const denom = Math.max(totalIncome, totalFixed + variableExpensesTotal + goalsSavedThisMonth, 1);
@@ -165,7 +162,7 @@ export function renderSalaryAnatomyBar(snapshot, discrete = false) {
   const barParts = segments
     .filter((s) => s.val > 0)
     .map((s) => {
-      const pct = Math.max(1.5, (s.val / denom) * 100);
+      const pct = Math.max(1.8, (s.val / denom) * 100);
       return `<div class="anatomy-seg" style="width:${pct.toFixed(2)}%; background:${s.color}" title="${s.label}: ${formatBRL(s.val, discrete)}"></div>`;
     })
     .join('');
@@ -213,7 +210,7 @@ export function renderFutureInstallmentsChart(state, startMonthKey, discrete = f
     <div class="installment-bars-grid">
       ${months
         .map((m) => {
-          const hPct = m.total > 0 ? Math.max(8, (m.total / maxVal) * 100) : 4;
+          const hPct = m.total > 0 ? Math.max(10, (m.total / maxVal) * 100) : 5;
           const salPct = salaryBase > 0 && m.total > 0 ? `${((m.total / salaryBase) * 100).toFixed(0)}% sal.` : '';
           return `
             <div class="inst-col">
@@ -224,6 +221,33 @@ export function renderFutureInstallmentsChart(state, startMonthKey, discrete = f
               <span class="inst-month">${m.label}</span>
               <small class="inst-pct">${salPct}</small>
             </div>
+          `;
+        })
+        .join('')}
+    </div>
+  `;
+}
+
+export function renderMultiMonthComparisonChart(state, activeMonthKey, discrete = false) {
+  const series = computeSixMonthHistory(state, activeMonthKey);
+  const maxVal = Math.max(100, ...series.flatMap((s) => [s.income, s.spent]));
+
+  return `
+    <div class="history-months-grid">
+      ${series
+        .map((m) => {
+          const incPct = m.income > 0 ? Math.max(6, (m.income / maxVal) * 100) : 3;
+          const spPct = m.spent > 0 ? Math.max(6, (m.spent / maxVal) * 100) : 3;
+          const over = m.spent > m.income && m.income > 0;
+          return `
+            <button type="button" class="hist-month-col ${m.isCurrent ? 'active-month' : ''}" data-jump-month="${m.monthKey}" title="Abrir ${m.label}">
+              <div class="hist-dual-bars">
+                <div class="hist-bar income" style="height:${incPct.toFixed(1)}%" title="Receita: ${formatBRL(m.income, discrete)}"></div>
+                <div class="hist-bar ${over ? 'danger' : 'spent'}" style="height:${spPct.toFixed(1)}%" title="Gasto + Fixos: ${formatBRL(m.spent, discrete)}"></div>
+              </div>
+              <strong class="hist-m-lbl">${m.label}</strong>
+              <span class="hist-m-bal ${m.balance < 0 ? 'neg' : 'pos'}">${m.hasActivity ? formatCompactBRL(m.balance, discrete) : '—'}</span>
+            </button>
           `;
         })
         .join('')}
