@@ -4,8 +4,53 @@
    ========================================================================== */
 
 :root,
+[data-theme='dark'] {
+  /* Superfícies Neutras Sólidas (Modo Dark Harmônico Padrão — Sem Blur/Glass) */
+  --bg-app: #0b1120;
+  --bg-card: #131c2e;
+  --bg-inset: #19253b;
+  --bg-hover: #21304b;
+  --bg-input: #0e1626;
+  --border-subtle: #243451;
+  --border-strong: #33486b;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  /* 5 Cores Semânticas Harmônicas com Propósito Definido */
+  --c-income: #10b981;       /* Verde Esmeralda: Salário, Rendas, Saldo Positivo & Quitado */
+  --c-income-soft: #072d24;
+  --c-income-border: #115e49;
+
+  --c-essential: #3b82f6;    /* Azul Safira: Ação Principal, Estrutura & Essenciais (50%) */
+  --c-essential-soft: #14284b;
+  --c-essential-border: #214580;
+
+  --c-lifestyle: #f59e0b;    /* Âmbar Quente: Estilo de Vida (30%) & Atenção Preventiva */
+  --c-lifestyle-soft: #35240a;
+  --c-lifestyle-border: #6e4a12;
+
+  --c-future: #818cf8;       /* Índigo Sóbrio: Futuro (20%), Parcelas & Consultor IA Gemini */
+  --c-future-soft: #1d214a;
+  --c-future-border: #3a418a;
+
+  --c-alert: #f87171;        /* Vermelho Coral: Alerta Crítico, Atrasos & Orçamento > 100% */
+  --c-alert-soft: #38151a;
+  --c-alert-border: #702630;
+
+  --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.32);
+  --shadow-elevated: 0 16px 38px rgba(0, 0, 0, 0.56);
+
+  --radius-2xl: 20px;
+  --radius-xl: 16px;
+  --radius-lg: 12px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+}
+
 [data-theme='light'] {
-  /* Superfícies Neutras Sólidas (Modo Claro Harmônico) */
+  /* Alternativa Modo Claro Harmônico */
   --bg-app: #f2f5f9;
   --bg-card: #ffffff;
   --bg-inset: #f7f9fc;
@@ -18,73 +63,28 @@
   --text-secondary: #334155;
   --text-muted: #64748b;
 
-  /* 5 Cores Semânticas com Propósito Definido */
-  --c-income: #059669;       /* Verde Esmeralda: Salário, Rendas, Saldo Positivo & Quitado */
+  --c-income: #059669;
   --c-income-soft: #ecfdf5;
   --c-income-border: #a7f3d0;
 
-  --c-essential: #2563eb;    /* Azul Safira: Ação Principal, Estrutura & Essenciais (50%) */
+  --c-essential: #2563eb;
   --c-essential-soft: #eff6ff;
   --c-essential-border: #bfdbfe;
 
-  --c-lifestyle: #d97706;    /* Âmbar Quente: Estilo de Vida (30%) & Atenção Preventiva */
+  --c-lifestyle: #d97706;
   --c-lifestyle-soft: #fffbeb;
   --c-lifestyle-border: #fde68a;
 
-  --c-future: #4f46e5;       /* Índigo Sóbrio: Futuro (20%), Parcelas & Consultor IA Gemini */
+  --c-future: #4f46e5;
   --c-future-soft: #eef2ff;
   --c-future-border: #c7d2fe;
 
-  --c-alert: #dc2626;        /* Vermelho Coral: Alerta Crítico, Atrasos & Orçamento > 100% */
+  --c-alert: #dc2626;
   --c-alert-soft: #fef2f2;
   --c-alert-border: #fecaca;
 
   --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
   --shadow-elevated: 0 12px 28px rgba(15, 23, 42, 0.12);
-
-  --radius-2xl: 20px;
-  --radius-xl: 16px;
-  --radius-lg: 12px;
-  --radius-md: 10px;
-  --radius-pill: 999px;
-}
-
-[data-theme='dark'] {
-  /* Superfícies Neutras Sólidas (Modo Escuro Ardósia Sólido — Sem Blur/Glass) */
-  --bg-app: #0b1120;
-  --bg-card: #131c2e;
-  --bg-inset: #19253b;
-  --bg-hover: #21304b;
-  --bg-input: #0f172a;
-  --border-subtle: #243451;
-  --border-strong: #33486b;
-
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-
-  --c-income: #10b981;
-  --c-income-soft: #063127;
-  --c-income-border: #0f5c46;
-
-  --c-essential: #3b82f6;
-  --c-essential-soft: #152a4f;
-  --c-essential-border: #1e427d;
-
-  --c-lifestyle: #f59e0b;
-  --c-lifestyle-soft: #382609;
-  --c-lifestyle-border: #6b4710;
-
-  --c-future: #6366f1;
-  --c-future-soft: #1e214d;
-  --c-future-border: #373c8a;
-
-  --c-alert: #ef4444;
-  --c-alert-soft: #3b1419;
-  --c-alert-border: #6e222a;
-
-  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.28);
-  --shadow-elevated: 0 16px 36px rgba(0, 0, 0, 0.5);
 }
 
 *,
@@ -1361,8 +1361,14 @@ button {
   border: 1px solid var(--border-strong);
   font-size: 0.88rem;
   color: var(--text-primary);
+  color-scheme: dark light;
   outline: none;
   transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.solid-select option {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
 }
 
 .solid-input:focus,

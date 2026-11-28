@@ -9,7 +9,7 @@ import { DEFAULT_QUICK_PRESETS, DEFAULT_CARDS, getCategoryById, getPaymentMethod
 const STORAGE_KEY = 'aura_financas_state_v2';
 const LEGACY_STORAGE_KEY = 'aura_financas_state_v1';
 const GEMINI_CFG_KEY = 'aura_financas_gemini_v1';
-const THEME_CFG_KEY = 'aura_financas_theme_v2';
+const THEME_CFG_KEY = 'aura_financas_theme_v3';
 const WORKSPACE_CFG_KEY = 'aura_financas_workspace_v2';
 
 // Configuração de Nuvem Padrão (Firestore em Tempo Real — conecta automaticamente ao abrir o link)
@@ -267,7 +267,7 @@ export function saveAppState(state, { skipCloud = false, touchTimestamp = true }
 // PREFERÊNCIAS LOCAIS (TEMA CLARO/ESCURO & GEMINI API KEY)
 // ============================================================================
 export function loadThemePreference() {
-  return localStorage.getItem(THEME_CFG_KEY) || 'light';
+  return localStorage.getItem(THEME_CFG_KEY) || 'dark';
 }
 
 export function saveThemePreference(theme) {

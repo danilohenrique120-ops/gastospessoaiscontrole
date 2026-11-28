@@ -1,7 +1,7 @@
 // Service Worker compatível com Safari iOS / iPadOS (WebKit Standalone WebApp)
 // Evita respostas redirecionadas (response.redirected === true) que bloqueiam abertura na Tela de Início do iPhone.
 
-const CACHE_NAME = 'aura-financas-solid-v3.0.0';
+const CACHE_NAME = 'aura-financas-solid-v3.1.0';
 const STATIC_ASSETS = [
   '/',
   '/styles.css',

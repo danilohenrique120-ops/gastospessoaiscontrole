@@ -93,8 +93,9 @@ const $ = (id) => document.getElementById(id);
 // TEMA CLARO HARMÔNICO / ESCURO SÓLIDO
 // ============================================================================
 function applyTheme(theme) {
-  currentTheme = theme === 'dark' ? 'dark' : 'light';
+  currentTheme = theme === 'light' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', currentTheme);
+  document.documentElement.style.colorScheme = currentTheme;
   saveThemePreference(currentTheme);
 
   const iconEl = $('themeIcon');
