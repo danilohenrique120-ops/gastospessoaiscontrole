@@ -103,7 +103,24 @@ function applyTheme(theme) {
 
   const metaTheme = $('metaThemeColor');
   if (metaTheme) {
-    metaTheme.setAttribute('content', currentTheme === 'dark' ? '#0B1120' : '#1E3A8A');
+    metaTheme.setAttribute('content', currentTheme === 'dark' ? '#070A0F' : '#EEF2F3');
+  }
+}
+
+function updateAmbientMood(snap) {
+  const orb1 = $('ambientOrb1');
+  const orb2 = $('ambientOrb2');
+  if (!orb1 || !orb2) return;
+
+  if (snap.totalIncome > 0 && snap.committedPct > 100) {
+    orb1.style.background = '#ef4444';
+    orb2.style.background = '#d97706';
+  } else if (snap.totalIncome > 0 && snap.committedPct >= 80) {
+    orb1.style.background = '#f59e0b';
+    orb2.style.background = '#10b981';
+  } else {
+    orb1.style.background = '#10b981';
+    orb2.style.background = '#d97706';
   }
 }
 
@@ -229,6 +246,8 @@ function renderAll() {
   if (document.activeElement !== $('inpWorkspaceId')) {
     $('inpWorkspaceId').value = loadWorkspaceId();
   }
+
+  updateAmbientMood(snap);
 
   // Sidebar de Tablet/PC
   $('sidebarSafeDaily').textContent = `${formatBRL(snap.safeDailyBudget, discrete)}/dia`;
@@ -386,16 +405,16 @@ function renderRule503020(snap, discrete) {
   if (!host) return;
 
   const rows = [
-    { label: 'Essenciais (Meta ≤ 50%)', data: snap.rule503020.needs, limitPct: 50, color: '#2563EB' },
-    { label: 'Estilo de Vida (Meta ≤ 30%)', data: snap.rule503020.wants, limitPct: 30, color: '#D97706' },
-    { label: 'Reserva & Futuro (Meta ≥ 20%)', data: snap.rule503020.future, limitPct: 20, color: '#059669' }
+    { label: 'Essenciais (Meta ≤ 50%)', data: snap.rule503020.needs, limitPct: 50, color: '#2DD4BF' },
+    { label: 'Estilo de Vida (Meta ≤ 30%)', data: snap.rule503020.wants, limitPct: 30, color: '#F59E0B' },
+    { label: 'Reserva & Futuro (Meta ≥ 20%)', data: snap.rule503020.future, limitPct: 20, color: '#10B981' }
   ];
 
   host.innerHTML = rows
     .map((r) => {
       const widthPct = Math.min(100, r.data.pct);
       const isOver = r.limitPct !== 20 && r.data.pct > r.limitPct;
-      const barColor = isOver ? '#DC2626' : r.color;
+      const barColor = isOver ? '#F87171' : r.color;
       return `
         <div class="rule-item">
           <div class="rule-row-top">

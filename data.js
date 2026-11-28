@@ -9,31 +9,31 @@
 // - Vermelho Coral (#DC2626): Exclusivo para Alertas, Atrasos & Limite Excedido
 
 export const SEMANTIC_COLOR_GUIDE = [
-  { id: 'emerald', name: 'Verde Esmeralda', hex: '#059669', purpose: 'Salário, Rendas, Saldo Positivo & Contas Pagas' },
-  { id: 'sapphire', name: 'Azul Safira', hex: '#2563EB', purpose: 'Gastos Essenciais / Necessidades Básicas (50%)' },
-  { id: 'amber', name: 'Âmbar Quente', hex: '#D97706', purpose: 'Estilo de Vida, Desejos (30%) & Atenção ao Limite' },
-  { id: 'indigo', name: 'Índigo Sóbrio', hex: '#4F46E5', purpose: 'Futuro, Parcelas Futuras & Consultor Gemini IA' },
-  { id: 'coral', name: 'Vermelho Coral', hex: '#DC2626', purpose: 'Alerta Real: Atrasos ou Orçamento Acima de 100%' }
+  { id: 'emerald', name: 'Esmeralda', hex: '#10B981', purpose: 'Salário, Rendas, Saldo Livre & Reserva' },
+  { id: 'teal', name: 'Verde-Água / Platina', hex: '#2DD4BF', purpose: 'Gastos Essenciais / Necessidades (50%)' },
+  { id: 'amber', name: 'Ouro & Âmbar', hex: '#F59E0B', purpose: 'Estilo de Vida (30%) & Atenção ao Limite' },
+  { id: 'champagne', name: 'Champanhe Dourado', hex: '#FBBF24', purpose: 'Parcelas Futuras, Educação & Gemini IA' },
+  { id: 'ruby', name: 'Rubi Alerta', hex: '#F87171', purpose: 'Exclusivo p/ Atrasos ou Orçamento > 100%' }
 ];
 
 export const EXPENSE_CATEGORIES = [
-  // ESSENCIAIS (Tons Harmônicos de Azul Safira / Cerúleo)
-  { id: 'mercado', name: 'Mercado', icon: '🛒', color: '#2563EB', bucket: 'needs', bucketLabel: 'Essencial', keywords: ['mercado', 'supermercado', 'atacadao', 'assaí', 'carrefour', 'pao de acucar', 'feira', 'hortifruti', 'açougue', 'padaria'] },
-  { id: 'moradia', name: 'Casa & Utilidades', icon: '🏠', color: '#1D4ED8', bucket: 'needs', bucketLabel: 'Essencial', keywords: ['aluguel', 'condominio', 'condomínio', 'luz', 'energia', 'agua', 'água', 'gas', 'gás', 'internet', 'manutenção', 'limpeza'] },
-  { id: 'transporte', name: 'Transporte & Combust.', icon: '🚗', color: '#0284C7', bucket: 'needs', bucketLabel: 'Essencial', keywords: ['uber', '99', 'gasolina', 'etanol', 'combustivel', 'combustível', 'posto', 'estacionamento', 'pedagio', 'pedágio', 'onibus', 'ônibus', 'metro', 'metrô'] },
-  { id: 'saude', name: 'Saúde & Farmácia', icon: '💊', color: '#0E7490', bucket: 'needs', bucketLabel: 'Essencial', keywords: ['farmacia', 'farmácia', 'remedio', 'remédio', 'drogaria', 'medico', 'médico', 'consulta', 'exame', 'dentista', 'psicologo', 'academia'] },
+  // ESSENCIAIS (Tons Harmônicos de Verde-Água / Turquesa Sóbrio)
+  { id: 'mercado', name: 'Mercado', icon: '🛒', color: '#2DD4BF', bucket: 'needs', bucketLabel: 'Essencial', keywords: ['mercado', 'supermercado', 'atacadao', 'assaí', 'carrefour', 'pao de acucar', 'feira', 'hortifruti', 'açougue', 'padaria'] },
+  { id: 'moradia', name: 'Casa & Utilidades', icon: '🏠', color: '#14B8A6', bucket: 'needs', bucketLabel: 'Essencial', keywords: ['aluguel', 'condominio', 'condomínio', 'luz', 'energia', 'agua', 'água', 'gas', 'gás', 'internet', 'manutenção', 'limpeza'] },
+  { id: 'transporte', name: 'Transporte & Combust.', icon: '🚗', color: '#38BDF8', bucket: 'needs', bucketLabel: 'Essencial', keywords: ['uber', '99', 'gasolina', 'etanol', 'combustivel', 'combustível', 'posto', 'estacionamento', 'pedagio', 'pedágio', 'onibus', 'ônibus', 'metro', 'metrô'] },
+  { id: 'saude', name: 'Saúde & Farmácia', icon: '💊', color: '#5EEAD4', bucket: 'needs', bucketLabel: 'Essencial', keywords: ['farmacia', 'farmácia', 'remedio', 'remédio', 'drogaria', 'medico', 'médico', 'consulta', 'exame', 'dentista', 'psicologo', 'academia'] },
 
-  // ESTILO DE VIDA / DESEJOS (Tons Harmônicos de Âmbar / Terracota)
-  { id: 'alimentacao', name: 'Refeição & Delivery', icon: '🍽️', color: '#D97706', bucket: 'wants', bucketLabel: 'Estilo de Vida', keywords: ['almoço', 'almoco', 'jantar', 'ifood', 'restaurante', 'lanche', 'pizza', 'hamburguer', 'cafe', 'café', 'sorvete', 'açaí', 'acai', 'bar'] },
-  { id: 'compras', name: 'Compras & Pessoal', icon: '🛍️', color: '#EA580C', bucket: 'wants', bucketLabel: 'Estilo de Vida', keywords: ['roupa', 'tenis', 'tênis', 'shopee', 'mercado livre', 'amazon', 'shein', 'presente', 'perfume', 'corte', 'barbearia', 'salão', 'eletronico'] },
-  { id: 'lazer', name: 'Lazer & Assinaturas', icon: '🎬', color: '#F59E0B', bucket: 'wants', bucketLabel: 'Estilo de Vida', keywords: ['cinema', 'netflix', 'spotify', 'youtube', 'jogo', 'game', 'passeio', 'viagem', 'hotel', 'show', 'ingresso', 'streaming'] },
+  // ESTILO DE VIDA / DESEJOS (Tons Harmônicos de Ouro & Âmbar)
+  { id: 'alimentacao', name: 'Refeição & Delivery', icon: '🍽️', color: '#F59E0B', bucket: 'wants', bucketLabel: 'Estilo de Vida', keywords: ['almoço', 'almoco', 'jantar', 'ifood', 'restaurante', 'lanche', 'pizza', 'hamburguer', 'cafe', 'café', 'sorvete', 'açaí', 'acai', 'bar'] },
+  { id: 'compras', name: 'Compras & Pessoal', icon: '🛍️', color: '#D97706', bucket: 'wants', bucketLabel: 'Estilo de Vida', keywords: ['roupa', 'tenis', 'tênis', 'shopee', 'mercado livre', 'amazon', 'shein', 'presente', 'perfume', 'corte', 'barbearia', 'salão', 'eletronico'] },
+  { id: 'lazer', name: 'Lazer & Assinaturas', icon: '🎬', color: '#FB923C', bucket: 'wants', bucketLabel: 'Estilo de Vida', keywords: ['cinema', 'netflix', 'spotify', 'youtube', 'jogo', 'game', 'passeio', 'viagem', 'hotel', 'show', 'ingresso', 'streaming'] },
 
-  // FUTURO & RESERVA (Índigo & Esmeralda)
-  { id: 'educacao', name: 'Educação & Carreira', icon: '📚', color: '#4F46E5', bucket: 'future', bucketLabel: 'Futuro', keywords: ['curso', 'livro', 'faculdade', 'escola', 'ingles', 'inglês', 'certificação', 'workshop'] },
-  { id: 'investimento', name: 'Reserva & Investimento', icon: '📈', color: '#059669', bucket: 'future', bucketLabel: 'Futuro', keywords: ['reserva', 'poupança', 'tesouro', 'cdb', 'investimento', 'caixinha', 'previdencia'] },
+  // FUTURO & RESERVA (Champanhe Dourado & Esmeralda)
+  { id: 'educacao', name: 'Educação & Carreira', icon: '📚', color: '#FBBF24', bucket: 'future', bucketLabel: 'Futuro', keywords: ['curso', 'livro', 'faculdade', 'escola', 'ingles', 'inglês', 'certificação', 'workshop'] },
+  { id: 'investimento', name: 'Reserva & Investimento', icon: '📈', color: '#10B981', bucket: 'future', bucketLabel: 'Futuro', keywords: ['reserva', 'poupança', 'tesouro', 'cdb', 'investimento', 'caixinha', 'previdencia'] },
 
-  // NEUTRO ARDÓSIA
-  { id: 'outros', name: 'Outros Gastos', icon: '📌', color: '#64748B', bucket: 'wants', bucketLabel: 'Diversos', keywords: ['outro', 'taxa', 'tarifa', 'imposto', 'diversos'] }
+  // PLATINA NEUTRO
+  { id: 'outros', name: 'Outros Gastos', icon: '📌', color: '#94A3B8', bucket: 'wants', bucketLabel: 'Diversos', keywords: ['outro', 'taxa', 'tarifa', 'imposto', 'diversos'] }
 ];
 
 export const INCOME_CATEGORIES = [

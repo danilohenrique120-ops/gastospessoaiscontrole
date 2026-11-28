@@ -1,13 +1,13 @@
 {
   "id": "/",
-  "name": "Aura Finanças — Controle de Gastos & Salário",
+  "name": "Aura Glass — Finanças & Salário",
   "short_name": "Aura Finanças",
-  "description": "Controle pessoal inteligente de gastos, salário e histórico sincronizado em nuvem com análise Gemini IA.",
+  "description": "Controle pessoal inteligente de gastos, salário e histórico na nuvem com visual Liquid Glass Esmeralda & Ouro e IA Gemini.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0B1120",
-  "theme_color": "#0B1120",
+  "background_color": "#070A0F",
+  "theme_color": "#070A0F",
   "orientation": "any",
   "categories": ["finance", "productivity", "utilities"],
   "icons": [

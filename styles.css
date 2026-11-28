@@ -1,90 +1,123 @@
 /* ==========================================================================
-   AURA FINANÇAS — DESIGN SYSTEM SÓLIDO DE CORES HARMÔNICAS & SEMÂNTICAS
-   Zero Glassmorphism • Cada Cor Possui um Propósito Financeiro Claro
+   AURA GLASS FINANÇAS — LIQUID GLASS: ESMERALDA, OURO/ÂMBAR & CARBONO ESCURO
+   Sofisticado, translúcido e com cada cor tendo um propósito financeiro claro
    ========================================================================== */
 
 :root,
 [data-theme='dark'] {
-  /* Superfícies Neutras Sólidas (Modo Dark Harmônico Padrão — Sem Blur/Glass) */
-  --bg-app: #0b1120;
-  --bg-card: #131c2e;
-  --bg-inset: #19253b;
-  --bg-hover: #21304b;
-  --bg-input: #0e1626;
-  --border-subtle: #243451;
-  --border-strong: #33486b;
+  --bg-carbon: #070a0f;
+  --glass-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.082) 0%,
+    rgba(255, 255, 255, 0.026) 100%
+  );
+  --glass-modal: linear-gradient(
+    165deg,
+    rgba(19, 26, 35, 0.92) 0%,
+    rgba(9, 13, 19, 0.96) 100%
+  );
+  --glass-dock: rgba(11, 15, 22, 0.82);
+  --glass-inset: rgba(6, 9, 14, 0.5);
+  --glass-hover: rgba(255, 255, 255, 0.11);
+  --glass-input: rgba(5, 8, 13, 0.62);
+
+  --border-subtle: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(254, 243, 199, 0.24);
+  --glass-highlight: rgba(255, 255, 255, 0.24);
 
   --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --text-secondary: rgba(226, 232, 240, 0.84);
+  --text-muted: rgba(148, 163, 184, 0.8);
 
-  /* 5 Cores Semânticas Harmônicas com Propósito Definido */
-  --c-income: #10b981;       /* Verde Esmeralda: Salário, Rendas, Saldo Positivo & Quitado */
-  --c-income-soft: #072d24;
-  --c-income-border: #115e49;
+  /* Paleta Sofisticada com Propósito Financeiro Definido */
+  --c-income: #10b981;          /* Esmeralda: Salário, Rendas, Saldo Livre & Quitado */
+  --c-income-bright: #34d399;
+  --c-income-soft: rgba(16, 185, 129, 0.16);
+  --c-income-border: rgba(52, 211, 153, 0.36);
 
-  --c-essential: #3b82f6;    /* Azul Safira: Ação Principal, Estrutura & Essenciais (50%) */
-  --c-essential-soft: #14284b;
-  --c-essential-border: #214580;
+  --c-essential: #2dd4bf;       /* Verde-Água / Platina: Essenciais & Necessidades (50%) */
+  --c-essential-soft: rgba(45, 212, 191, 0.15);
+  --c-essential-border: rgba(45, 212, 191, 0.34);
 
-  --c-lifestyle: #f59e0b;    /* Âmbar Quente: Estilo de Vida (30%) & Atenção Preventiva */
-  --c-lifestyle-soft: #35240a;
-  --c-lifestyle-border: #6e4a12;
+  --c-lifestyle: #f59e0b;       /* Ouro & Âmbar: Estilo de Vida (30%) & Atenção */
+  --c-lifestyle-soft: rgba(245, 158, 11, 0.16);
+  --c-lifestyle-border: rgba(251, 191, 36, 0.38);
 
-  --c-future: #818cf8;       /* Índigo Sóbrio: Futuro (20%), Parcelas & Consultor IA Gemini */
-  --c-future-soft: #1d214a;
-  --c-future-border: #3a418a;
+  --c-future: #fbbf24;          /* Champanhe Dourado: Parcelas Futuras, Educação & IA */
+  --c-future-soft: rgba(251, 191, 36, 0.14);
+  --c-future-border: rgba(253, 224, 71, 0.34);
 
-  --c-alert: #f87171;        /* Vermelho Coral: Alerta Crítico, Atrasos & Orçamento > 100% */
-  --c-alert-soft: #38151a;
-  --c-alert-border: #702630;
+  --c-alert: #f87171;           /* Rubi Sóbrio: Exclusivo p/ Atrasos e Limite > 100% */
+  --c-alert-soft: rgba(248, 113, 113, 0.17);
+  --c-alert-border: rgba(248, 113, 113, 0.4);
 
-  --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.32);
-  --shadow-elevated: 0 16px 38px rgba(0, 0, 0, 0.56);
+  --shadow-glass:
+    0 18px 42px -14px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 0 var(--glass-highlight);
+  --shadow-elevated:
+    0 22px 48px -10px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 0 var(--glass-highlight);
 
-  --radius-2xl: 20px;
-  --radius-xl: 16px;
-  --radius-lg: 12px;
-  --radius-md: 10px;
+  --radius-2xl: 26px;
+  --radius-xl: 20px;
+  --radius-lg: 14px;
+  --radius-md: 11px;
   --radius-pill: 999px;
 }
 
 [data-theme='light'] {
-  /* Alternativa Modo Claro Harmônico */
-  --bg-app: #f2f5f9;
-  --bg-card: #ffffff;
-  --bg-inset: #f7f9fc;
-  --bg-hover: #eef2f7;
-  --bg-input: #ffffff;
-  --border-subtle: #e2e8f0;
-  --border-strong: #cbd5e1;
+  /* Alternativa Frosted Pearl Glass (Cristal Claro com Esmeralda & Ouro) */
+  --bg-carbon: #eef2f3;
+  --glass-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.58) 100%
+  );
+  --glass-modal: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(244, 247, 248, 0.97) 100%
+  );
+  --glass-dock: rgba(255, 255, 255, 0.86);
+  --glass-inset: rgba(15, 23, 42, 0.045);
+  --glass-hover: rgba(16, 185, 129, 0.09);
+  --glass-input: rgba(255, 255, 255, 0.88);
+
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --glass-highlight: rgba(255, 255, 255, 0.85);
 
   --text-primary: #0f172a;
   --text-secondary: #334155;
   --text-muted: #64748b;
 
   --c-income: #059669;
-  --c-income-soft: #ecfdf5;
-  --c-income-border: #a7f3d0;
+  --c-income-bright: #10b981;
+  --c-income-soft: rgba(5, 150, 105, 0.12);
+  --c-income-border: rgba(5, 150, 105, 0.3);
 
-  --c-essential: #2563eb;
-  --c-essential-soft: #eff6ff;
-  --c-essential-border: #bfdbfe;
+  --c-essential: #0d9488;
+  --c-essential-soft: rgba(13, 148, 136, 0.12);
+  --c-essential-border: rgba(13, 148, 136, 0.28);
 
   --c-lifestyle: #d97706;
-  --c-lifestyle-soft: #fffbeb;
-  --c-lifestyle-border: #fde68a;
+  --c-lifestyle-soft: rgba(217, 119, 6, 0.12);
+  --c-lifestyle-border: rgba(217, 119, 6, 0.3);
 
-  --c-future: #4f46e5;
-  --c-future-soft: #eef2ff;
-  --c-future-border: #c7d2fe;
+  --c-future: #b45309;
+  --c-future-soft: rgba(180, 83, 9, 0.11);
+  --c-future-border: rgba(180, 83, 9, 0.28);
 
   --c-alert: #dc2626;
-  --c-alert-soft: #fef2f2;
-  --c-alert-border: #fecaca;
+  --c-alert-soft: rgba(220, 38, 38, 0.11);
+  --c-alert-border: rgba(220, 38, 38, 0.28);
 
-  --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-elevated: 0 12px 28px rgba(15, 23, 42, 0.12);
+  --shadow-glass:
+    0 12px 30px -10px rgba(15, 23, 42, 0.1),
+    inset 0 1px 0 0 var(--glass-highlight);
+  --shadow-elevated:
+    0 18px 38px -10px rgba(15, 23, 42, 0.16),
+    inset 0 1px 0 0 var(--glass-highlight);
 }
 
 *,
@@ -100,14 +133,13 @@ html,
 body {
   width: 100%;
   height: 100%;
-  background-color: var(--bg-app);
+  background-color: var(--bg-carbon);
   color: var(--text-primary);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 15px;
   line-height: 1.45;
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 button,
@@ -129,26 +161,122 @@ button {
 }
 
 /* ==========================================================================
-   SUPERFÍCIES SÓLIDAS E LIMPAS
+   ATMOSFERA LIQUID GLASS (ESMERALDA + OURO/ÂMBAR + CARBONO PROFUNDO)
+   ========================================================================== */
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 16% 12%, rgba(6, 78, 59, 0.42) 0%, transparent 54%),
+    radial-gradient(circle at 86% 86%, rgba(146, 64, 14, 0.32) 0%, transparent 54%),
+    linear-gradient(180deg, #0a0e14 0%, #06080c 100%);
+}
+
+[data-theme='light'] .ambient-canvas {
+  background:
+    radial-gradient(circle at 16% 12%, rgba(16, 185, 129, 0.18) 0%, transparent 52%),
+    radial-gradient(circle at 86% 86%, rgba(245, 158, 11, 0.16) 0%, transparent 52%),
+    linear-gradient(180deg, #f3f6f7 0%, #e7edef 100%);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(82px);
+  opacity: 0.44;
+  transition: background 0.9s ease, transform 0.9s ease;
+  animation: driftOrb 18s ease-in-out infinite alternate;
+}
+
+.orb-emerald {
+  width: 350px;
+  height: 350px;
+  background: #10b981;
+  top: -105px;
+  left: -85px;
+}
+
+.orb-gold {
+  width: 330px;
+  height: 330px;
+  background: #d97706;
+  bottom: -85px;
+  right: -80px;
+  animation-delay: -7s;
+}
+
+.orb-teal {
+  width: 240px;
+  height: 240px;
+  background: #14b8a6;
+  top: 40%;
+  left: 38%;
+  opacity: 0.2;
+  animation-delay: -12s;
+}
+
+.ambient-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at center, black 30%, transparent 88%);
+}
+
+@keyframes driftOrb {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(26px, 32px, 0) scale(1.1);
+  }
+}
+
+/* ==========================================================================
+   SUPERFÍCIES LIQUID GLASS
    ========================================================================== */
 .surface-card {
-  background-color: var(--bg-card);
+  background: var(--glass-bg);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
   border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-glass);
 }
 
 .surface-inset {
-  background-color: var(--bg-inset);
+  background: var(--glass-inset);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme='light'] .surface-inset {
   border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
 }
 
 .surface-pill {
-  background-color: var(--bg-inset);
+  background: rgba(255, 255, 255, 0.075);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-pill);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
+
+[data-theme='light'] .surface-pill {
+  background: rgba(255, 255, 255, 0.75);
 }
 
 .txt-income {
+  color: var(--c-income-bright);
+}
+
+[data-theme='light'] .txt-income {
   color: var(--c-income);
 }
 
@@ -160,6 +288,8 @@ button {
    ESTRUTURA ADAPTATIVA (CELULAR -> TABLET & COMPUTADOR)
    ========================================================================== */
 .app-layout {
+  position: relative;
+  z-index: 1;
   display: flex;
   width: 100%;
   height: 100dvh;
@@ -200,7 +330,7 @@ button {
 .brand-icon-sm {
   width: 32px;
   height: 32px;
-  border-radius: 8px;
+  border-radius: 9px;
 }
 
 .brand-title {
@@ -212,7 +342,10 @@ button {
 
 .brand-title span,
 .brand-name span {
-  color: var(--c-essential);
+  background: linear-gradient(90deg, var(--c-income-bright), var(--c-future));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   margin-left: 3px;
 }
 
@@ -235,7 +368,7 @@ button {
 }
 
 .month-arrow:hover {
-  background-color: var(--bg-hover);
+  background-color: var(--glass-hover);
 }
 
 .month-current {
@@ -261,14 +394,13 @@ button {
 }
 
 .icon-pill:hover {
-  background-color: var(--bg-hover);
+  background-color: var(--glass-hover);
 }
 
 .icon-pill:active {
   transform: scale(0.94);
 }
 
-/* Pílula de Sincronização Automática Nuvem */
 .sync-status-pill,
 .status-pill {
   height: 34px;
@@ -285,16 +417,18 @@ button {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--text-muted);
+  background-color: #64748b;
 }
 
 .sync-dot.synced,
 .status-dot.connected {
-  background-color: var(--c-income);
+  background-color: var(--c-income-bright);
+  box-shadow: 0 0 10px var(--c-income);
 }
 
 .sync-dot.syncing {
   background-color: var(--c-lifestyle);
+  box-shadow: 0 0 10px var(--c-lifestyle);
 }
 
 .sync-dot.offline {
@@ -307,21 +441,33 @@ button {
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
-  padding: 6px 12px calc(env(safe-area-inset-bottom, 0px) + 102px);
+  padding: 6px 12px calc(env(safe-area-inset-bottom, 0px) + 104px);
 }
 
 .app-view {
   display: none;
   flex-direction: column;
   gap: 14px;
+  animation: fadeSlideUp 0.22s ease-out;
 }
 
 .app-view.active {
   display: flex;
 }
 
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* ==========================================================================
-   FAIXA DE LEGENDA SEMÂNTICA & ONBOARDING
+   FAIXA DE LEGENDA SEMÂNTICA & ONBOARDING GLASS
    ========================================================================== */
 .semantic-legend-strip {
   padding: 8px 12px;
@@ -351,7 +497,8 @@ button {
 .onboarding-card {
   padding: 18px;
   border-radius: var(--radius-xl);
-  border-left: 5px solid var(--c-essential);
+  border-color: var(--c-income-border);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(217, 119, 6, 0.11));
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -363,13 +510,13 @@ button {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--c-income);
+  color: var(--c-income-bright);
   margin-bottom: 4px;
 }
 
 .onboarding-text h2 {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 1.12rem;
+  font-size: 1.14rem;
   margin-bottom: 4px;
 }
 
@@ -385,20 +532,34 @@ button {
 }
 
 /* ==========================================================================
-   HERO CARD DO SALÁRIO (CORES COM PROPÓSITO)
+   HERO CARD DO SALÁRIO LIQUID GLASS (ESMERALDA & OURO)
    ========================================================================== */
 .hero-salary-card {
   padding: 18px;
   border-radius: var(--radius-2xl);
-  border-top: 4px solid var(--c-income);
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(16, 24, 34, 0.52) 55%,
+    rgba(16, 185, 129, 0.09) 100%
+  );
+  border: 1px solid rgba(52, 211, 153, 0.24);
+}
+
+[data-theme='light'] .hero-salary-card {
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(236, 253, 245, 0.68) 100%
+  );
 }
 
 .hero-salary-card.status-warn {
-  border-top-color: var(--c-lifestyle);
+  border-color: var(--c-lifestyle-border);
 }
 
 .hero-salary-card.status-danger {
-  border-top-color: var(--c-alert);
+  border-color: var(--c-alert-border);
 }
 
 .hero-top-grid {
@@ -426,13 +587,17 @@ button {
   font-size: 0.72rem;
   font-weight: 700;
   background-color: var(--c-income-soft);
-  color: var(--c-income);
+  color: var(--c-income-bright);
   border: 1px solid var(--c-income-border);
+}
+
+[data-theme='light'] .health-pill {
+  color: var(--c-income);
 }
 
 .health-pill.warning {
   background-color: var(--c-lifestyle-soft);
-  color: var(--c-lifestyle);
+  color: var(--c-future);
   border-color: var(--c-lifestyle-border);
 }
 
@@ -444,11 +609,12 @@ button {
 
 .hero-main-amount {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(1.85rem, 6vw, 2.5rem);
+  font-size: clamp(1.85rem, 6vw, 2.55rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   margin: 4px 0 2px;
-  color: var(--c-income);
+  color: var(--text-primary);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
 }
 
 .hero-salary-card.status-danger .hero-main-amount {
@@ -476,15 +642,24 @@ button {
 }
 
 .kpi-income-border {
-  border-left: 4px solid var(--c-income);
+  border-left: 3px solid var(--c-income);
 }
 
 .kpi-expense-border {
-  border-left: 4px solid var(--c-essential);
+  border-left: 3px solid var(--c-lifestyle);
+}
+
+.interactive-box {
+  transition: background-color 0.2s, border-color 0.2s, transform 0.14s;
 }
 
 .interactive-box:hover {
-  background-color: var(--bg-hover);
+  background-color: var(--glass-hover);
+  border-color: var(--c-income-border);
+}
+
+.interactive-box:active {
+  transform: scale(0.98);
 }
 
 .kpi-tag {
@@ -493,11 +668,15 @@ button {
 }
 
 .income-tag {
+  color: var(--c-income-bright);
+}
+
+[data-theme='light'] .income-tag {
   color: var(--c-income);
 }
 
 .expense-tag {
-  color: var(--c-essential);
+  color: var(--c-lifestyle);
 }
 
 .kpi-val {
@@ -510,7 +689,7 @@ button {
   color: var(--text-muted);
 }
 
-/* Barra Sólida do Salário */
+/* Barra Líquida Esmeralda -> Ouro */
 .salary-meter-block {
   margin-top: 14px;
 }
@@ -526,26 +705,29 @@ button {
 
 .solid-progress-track {
   width: 100%;
-  height: 10px;
+  height: 11px;
   border-radius: var(--radius-pill);
-  background-color: var(--bg-inset);
-  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.11);
   overflow: hidden;
 }
 
 .solid-progress-fill {
   height: 100%;
   border-radius: var(--radius-pill);
-  background-color: var(--c-income);
-  transition: width 0.35s ease, background-color 0.25s ease;
+  background: linear-gradient(90deg, #10b981 0%, #2dd4bf 60%, #fbbf24 100%);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.45);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .solid-progress-fill.warn {
-  background-color: var(--c-lifestyle);
+  background: linear-gradient(90deg, #10b981 0%, #f59e0b 100%);
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
 }
 
 .solid-progress-fill.over {
-  background-color: var(--c-alert);
+  background: linear-gradient(90deg, #f59e0b 0%, #ef4444 100%);
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.45);
 }
 
 /* 3 Métricas Diárias */
@@ -587,7 +769,7 @@ button {
 }
 
 /* ==========================================================================
-   FAIXA DE ATALHOS 1-TOQUE
+   FAIXA DE ATALHOS 1-TOQUE GLASS
    ========================================================================== */
 .quick-strip-section {
   display: flex;
@@ -611,7 +793,7 @@ button {
 .text-link-btn {
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--c-essential);
+  color: var(--c-future);
 }
 
 .quick-presets-scroll {
@@ -635,29 +817,35 @@ button {
   border-radius: var(--radius-pill);
   font-size: 0.81rem;
   font-weight: 600;
-  background-color: var(--bg-card);
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
-  transition: background-color 0.15s, border-color 0.15s, transform 0.12s;
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  transition: background-color 0.18s, border-color 0.18s, transform 0.12s;
+}
+
+[data-theme='light'] .preset-pill-btn {
+  background: rgba(255, 255, 255, 0.75);
 }
 
 .preset-pill-btn:hover {
-  background-color: var(--bg-hover);
-  border-color: var(--c-essential);
+  background-color: var(--glass-hover);
+  border-color: var(--c-income-border);
 }
 
 .preset-pill-btn:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
 }
 
 .preset-pill-btn.special-ai {
-  background-color: var(--c-future-soft);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(245, 158, 11, 0.2));
   border-color: var(--c-future-border);
   color: var(--c-future);
 }
 
 /* ==========================================================================
-   BENTO GRID & CARTÕES SÓLIDOS
+   BENTO GRID & CARTÕES LIQUID GLASS
    ========================================================================== */
 .bento-grid {
   display: grid;
@@ -698,9 +886,13 @@ button {
   border-radius: var(--radius-pill);
   font-size: 0.74rem;
   font-weight: 700;
-  background-color: var(--c-essential-soft);
-  color: var(--c-essential);
-  border: 1px solid var(--c-essential-border);
+  background-color: var(--c-income-soft);
+  color: var(--c-income-bright);
+  border: 1px solid var(--c-income-border);
+}
+
+[data-theme='light'] .chip-action-btn {
+  color: var(--c-income);
 }
 
 .chip-action-btn.indigo-chip {
@@ -721,7 +913,7 @@ button {
   height: 14px;
   border-radius: var(--radius-pill);
   overflow: hidden;
-  background-color: var(--bg-inset);
+  background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--border-subtle);
   gap: 2px;
   padding: 2px;
@@ -781,7 +973,7 @@ button {
   flex-direction: column;
   gap: 9px;
   padding-top: 8px;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .rule-item {
@@ -799,8 +991,7 @@ button {
 .rule-bar-bg {
   height: 8px;
   border-radius: var(--radius-pill);
-  background-color: var(--bg-inset);
-  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.075);
   overflow: hidden;
 }
 
@@ -828,6 +1019,7 @@ button {
 .donut-svg {
   width: 100%;
   height: 100%;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.42));
 }
 
 .donut-segment {
@@ -881,7 +1073,7 @@ button {
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  border: 10px solid var(--border-subtle);
+  border: 10px solid rgba(255, 255, 255, 0.08);
 }
 
 .cat-mini-list {
@@ -894,24 +1086,24 @@ button {
 .cat-row-btn {
   width: 100%;
   padding: 8px 10px;
-  border-radius: 10px;
-  background-color: var(--bg-inset);
-  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.085);
   display: flex;
   align-items: center;
   gap: 9px;
   text-align: left;
-  transition: background-color 0.15s;
+  transition: background-color 0.16s;
 }
 
 .cat-row-btn:hover {
-  background-color: var(--bg-hover);
+  background-color: var(--glass-hover);
 }
 
 .cat-ico-dot {
   width: 30px;
   height: 30px;
-  border-radius: 8px;
+  border-radius: 9px;
   display: grid;
   place-items: center;
   font-size: 0.95rem;
@@ -968,7 +1160,6 @@ button {
   margin-right: 4px;
 }
 
-/* Gráfico Comparativo de 6 Meses (Histórico Mensal) */
 .history-months-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -977,8 +1168,8 @@ button {
 
 .hist-month-col {
   padding: 10px 6px;
-  border-radius: 12px;
-  background-color: var(--bg-inset);
+  border-radius: 14px;
+  background: var(--glass-inset);
   border: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
@@ -988,12 +1179,12 @@ button {
 }
 
 .hist-month-col:hover {
-  background-color: var(--bg-hover);
+  background-color: var(--glass-hover);
 }
 
 .hist-month-col.active-month {
-  border: 2px solid var(--c-essential);
-  background-color: var(--c-essential-soft);
+  border: 1.5px solid var(--c-future);
+  background: var(--c-future-soft);
 }
 
 .hist-dual-bars {
@@ -1015,7 +1206,7 @@ button {
 }
 
 .hist-bar.spent {
-  background-color: var(--c-essential);
+  background-color: var(--c-lifestyle);
 }
 
 .hist-bar.danger {
@@ -1032,7 +1223,7 @@ button {
 }
 
 .hist-m-bal.pos {
-  color: var(--c-income);
+  color: var(--c-income-bright);
 }
 
 .hist-m-bal.neg {
@@ -1048,26 +1239,26 @@ button {
 
 .alert-tile {
   padding: 10px 12px;
-  border-radius: 11px;
+  border-radius: 13px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  background-color: var(--bg-inset);
-  border: 1px solid var(--border-subtle);
-  border-left: 4px solid var(--c-income);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-left: 3px solid var(--c-income);
 }
 
 .alert-tile.warn {
   border-color: var(--c-lifestyle-border);
-  border-left: 4px solid var(--c-lifestyle);
-  background-color: var(--c-lifestyle-soft);
+  border-left: 3px solid var(--c-lifestyle);
+  background: var(--c-lifestyle-soft);
 }
 
 .alert-tile.danger {
   border-color: var(--c-alert-border);
-  border-left: 4px solid var(--c-alert);
-  background-color: var(--c-alert-soft);
+  border-left: 3px solid var(--c-alert);
+  background: var(--c-alert-soft);
 }
 
 .alert-tile-info {
@@ -1087,7 +1278,7 @@ button {
 }
 
 /* ==========================================================================
-   LISTA DE TRANSAÇÕES & LINHA DO TEMPO DE HISTÓRICO/AUDITORIA
+   LISTA DE TRANSAÇÕES & AUDITORIA GLASS
    ========================================================================== */
 .tx-list,
 .tx-grouped-container,
@@ -1116,25 +1307,34 @@ button {
 
 .tx-item {
   padding: 11px 13px;
-  border-radius: 13px;
-  background-color: var(--bg-inset);
-  border: 1px solid var(--border-subtle);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.048);
+  border: 1px solid rgba(255, 255, 255, 0.095);
   display: flex;
   align-items: center;
   gap: 11px;
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s;
+  transition: background-color 0.16s, border-color 0.18s, transform 0.12s;
+}
+
+[data-theme='light'] .tx-item {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: var(--border-subtle);
 }
 
 .tx-item:hover {
-  background-color: var(--bg-hover);
+  background-color: var(--glass-hover);
   border-color: var(--border-strong);
+}
+
+.tx-item:active {
+  transform: scale(0.99);
 }
 
 .tx-icon-box {
   width: 40px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: 12px;
   display: grid;
   place-items: center;
   font-size: 1.12rem;
@@ -1167,15 +1367,14 @@ button {
 .tx-badge {
   padding: 1px 7px;
   border-radius: var(--radius-pill);
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.08);
   color: var(--text-secondary);
   font-weight: 600;
 }
 
 .tx-badge.inst {
   background-color: var(--c-future-soft);
-  border-color: var(--c-future-border);
+  border: 1px solid var(--c-future-border);
   color: var(--c-future);
 }
 
@@ -1195,6 +1394,10 @@ button {
 }
 
 .tx-amount.income {
+  color: var(--c-income-bright);
+}
+
+[data-theme='light'] .tx-amount.income {
   color: var(--c-income);
 }
 
@@ -1204,11 +1407,10 @@ button {
   color: var(--text-muted);
 }
 
-/* Auditoria / Histórico de Alterações */
 .audit-item {
   padding: 10px 12px;
-  border-radius: 11px;
-  background-color: var(--bg-inset);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.045);
   border: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
@@ -1266,7 +1468,7 @@ button {
   align-items: center;
   gap: 8px;
   padding: 0 12px;
-  border-radius: 10px;
+  border-radius: 12px;
   height: 40px;
 }
 
@@ -1282,25 +1484,30 @@ button {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   padding: 3px;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
 .seg-btn {
   height: 34px;
-  border-radius: 8px;
+  border-radius: 9px;
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--text-muted);
 }
 
 .seg-btn.active {
-  background-color: var(--c-essential);
-  color: #ffffff;
+  background: var(--c-income-soft);
+  color: var(--c-income-bright);
+  border: 1px solid var(--c-income-border);
+}
+
+[data-theme='light'] .seg-btn.active {
+  color: var(--c-income);
 }
 
 .filter-summary-strip {
   padding: 9px 12px;
-  border-radius: 10px;
+  border-radius: 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1314,15 +1521,15 @@ button {
 }
 
 .sum-in {
-  color: var(--c-income);
+  color: var(--c-income-bright);
 }
 
 .sum-out {
-  color: var(--c-alert);
+  color: var(--c-lifestyle);
 }
 
 /* ==========================================================================
-   FORMULÁRIOS, BOTÕES SEMÂNTICOS & CONTROLES SÓLIDOS
+   FORMULÁRIOS & BOTÕES LIQUID GLASS (ESMERALDA & OURO)
    ========================================================================== */
 .solid-form {
   display: flex;
@@ -1356,26 +1563,31 @@ button {
 .solid-textarea {
   width: 100%;
   padding: 10px 12px;
-  border-radius: 10px;
-  background-color: var(--bg-input);
-  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--glass-input);
+  border: 1px solid var(--border-subtle);
   font-size: 0.88rem;
   color: var(--text-primary);
   color-scheme: dark light;
   outline: none;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .solid-select option {
-  background-color: var(--bg-card);
-  color: var(--text-primary);
+  background-color: #0e141d;
+  color: #f8fafc;
+}
+
+[data-theme='light'] .solid-select option {
+  background-color: #ffffff;
+  color: #0f172a;
 }
 
 .solid-input:focus,
 .solid-select:focus,
 .solid-textarea:focus {
-  border-color: var(--c-essential);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+  border-color: var(--c-income-bright);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
 }
 
 .checkbox-row {
@@ -1383,7 +1595,7 @@ button {
   align-items: center;
   gap: 9px;
   padding: 9px 11px;
-  border-radius: 10px;
+  border-radius: 12px;
   font-size: 0.8rem;
   color: var(--text-secondary);
   cursor: pointer;
@@ -1392,12 +1604,12 @@ button {
 .checkbox-row input[type='checkbox'] {
   width: 17px;
   height: 17px;
-  accent-color: var(--c-essential);
+  accent-color: var(--c-income);
 }
 
 .salary-calc-preview {
   padding: 11px 13px;
-  border-radius: 10px;
+  border-radius: 12px;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -1405,41 +1617,51 @@ button {
   font-size: 0.81rem;
 }
 
-/* Botões com Propósito Semântico */
+/* Botões Liquid Glass Esmeralda & Ouro */
 .btn-primary {
   padding: 11px 18px;
-  border-radius: 11px;
+  border-radius: 14px;
   font-size: 0.86rem;
-  font-weight: 700;
-  color: #ffffff;
-  background-color: var(--c-essential);
-  transition: filter 0.15s, transform 0.12s;
+  font-weight: 800;
+  color: #031710;
+  background: linear-gradient(135deg, #34d399 0%, #10b981 60%, #059669 100%);
+  box-shadow:
+    0 8px 22px -6px rgba(16, 185, 129, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: filter 0.18s, transform 0.14s;
 }
 
 .btn-primary:hover {
-  filter: brightness(1.08);
+  filter: brightness(1.07);
 }
 
 .btn-primary:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .btn-indigo {
   padding: 11px 18px;
-  border-radius: 11px;
+  border-radius: 14px;
   font-size: 0.86rem;
-  font-weight: 700;
-  color: #ffffff;
-  background-color: var(--c-future);
+  font-weight: 800;
+  color: #1c1002;
+  background: linear-gradient(135deg, #fde68a 0%, #fbbf24 50%, #d97706 100%);
+  box-shadow:
+    0 8px 22px -6px rgba(245, 158, 11, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 .btn-income-soft {
   padding: 8px 13px;
-  border-radius: 10px;
+  border-radius: 11px;
   font-size: 0.8rem;
   font-weight: 700;
   background-color: var(--c-income-soft);
   border: 1px solid var(--c-income-border);
+  color: var(--c-income-bright);
+}
+
+[data-theme='light'] .btn-income-soft {
   color: var(--c-income);
 }
 
@@ -1449,22 +1671,27 @@ button {
   justify-content: center;
   gap: 6px;
   padding: 10px 15px;
-  border-radius: 11px;
+  border-radius: 13px;
   font-size: 0.84rem;
   font-weight: 600;
   text-decoration: none;
-  background-color: var(--bg-inset);
-  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-subtle);
   color: var(--text-primary);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
+
+[data-theme='light'] .btn-secondary {
+  background: rgba(255, 255, 255, 0.78);
 }
 
 .btn-secondary:hover {
-  background-color: var(--bg-hover);
+  background-color: var(--glass-hover);
 }
 
 .btn-danger {
   padding: 10px 15px;
-  border-radius: 11px;
+  border-radius: 13px;
   font-size: 0.84rem;
   font-weight: 700;
   background-color: var(--c-alert-soft);
@@ -1475,7 +1702,7 @@ button {
 .btn-sm {
   padding: 7px 12px;
   font-size: 0.78rem;
-  border-radius: 9px;
+  border-radius: 10px;
 }
 
 .full-w {
@@ -1485,7 +1712,7 @@ button {
 /* Contas Fixas */
 .fixed-kpi-bar {
   padding: 9px 12px;
-  border-radius: 10px;
+  border-radius: 12px;
   display: flex;
   justify-content: space-between;
   font-size: 0.79rem;
@@ -1501,23 +1728,24 @@ button {
 
 .bill-row {
   padding: 10px 12px;
-  border-radius: 11px;
-  background-color: var(--bg-inset);
-  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
 .bill-row.paid {
-  border-left: 4px solid var(--c-income);
+  border-color: var(--c-income-border);
+  border-left: 3px solid var(--c-income);
 }
 
 .bill-check-btn {
-  width: 26px;
-  height: 26px;
+  width: 27px;
+  height: 27px;
   border-radius: 50%;
-  border: 2px solid var(--border-strong);
+  border: 2px solid rgba(255, 255, 255, 0.3);
   display: grid;
   place-items: center;
   font-size: 0.8rem;
@@ -1527,7 +1755,7 @@ button {
 .bill-row.paid .bill-check-btn {
   background-color: var(--c-income);
   border-color: var(--c-income);
-  color: #ffffff;
+  color: #031710;
   font-weight: 800;
 }
 
@@ -1552,7 +1780,7 @@ button {
   color: var(--text-muted);
 }
 
-/* Projeção de Parcelas */
+/* Projeção de Parcelas em Ouro/Âmbar */
 .sub-section-title {
   font-size: 0.8rem;
   color: var(--text-secondary);
@@ -1583,9 +1811,8 @@ button {
   width: 100%;
   max-width: 32px;
   height: 78px;
-  border-radius: 8px;
-  background-color: var(--bg-inset);
-  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
   display: flex;
   align-items: flex-end;
   padding: 2px;
@@ -1593,13 +1820,13 @@ button {
 
 .inst-bar-fill {
   width: 100%;
-  border-radius: 5px;
-  background-color: var(--border-strong);
-  transition: height 0.3s ease;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.14);
+  transition: height 0.35s ease;
 }
 
 .inst-bar-fill.has-val {
-  background-color: var(--c-future);
+  background: linear-gradient(180deg, #fde68a 0%, #d97706 100%);
 }
 
 .inst-month {
@@ -1616,10 +1843,9 @@ button {
 /* Cartões, Metas & Tetos */
 .credit-card-tile {
   padding: 11px 13px;
-  border-radius: 12px;
-  background-color: var(--c-future-soft);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(15, 20, 28, 0.55));
   border: 1px solid var(--c-future-border);
-  border-left: 4px solid var(--c-future);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1628,10 +1854,10 @@ button {
 
 .goal-tile {
   padding: 12px;
-  border-radius: 12px;
-  background-color: var(--bg-inset);
-  border: 1px solid var(--border-subtle);
-  border-left: 4px solid var(--c-income);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 3px solid var(--c-income);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1657,7 +1883,7 @@ button {
 
 .budget-card-item {
   padding: 11px 12px;
-  border-radius: 12px;
+  border-radius: 14px;
   display: flex;
   flex-direction: column;
   gap: 7px;
@@ -1666,21 +1892,22 @@ button {
 .budget-input-inline {
   width: 96px;
   padding: 5px 8px;
-  border-radius: 8px;
-  background-color: var(--bg-input);
-  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--glass-input);
+  border: 1px solid var(--border-subtle);
   text-align: right;
   font-size: 0.8rem;
   font-weight: 700;
 }
 
 /* ==========================================================================
-   CONSULTOR GEMINI IA (PROPÓSITO ÍNDIGO)
+   CONSULTOR GEMINI IA (CHAMPANHE DOURADO & ESMERALDA)
    ========================================================================== */
 .ai-hero-header {
   padding: 16px;
   border-radius: var(--radius-xl);
-  border-left: 5px solid var(--c-future);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(16, 185, 129, 0.12));
+  border-color: var(--c-future-border);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -1693,14 +1920,15 @@ button {
 }
 
 .ai-avatar-orb {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
   display: grid;
   place-items: center;
-  font-size: 1.35rem;
-  background-color: var(--c-future);
-  color: #ffffff;
+  font-size: 1.38rem;
+  background: linear-gradient(135deg, #fbbf24, #10b981);
+  color: #08120e;
+  box-shadow: 0 8px 22px rgba(245, 158, 11, 0.35);
   flex-shrink: 0;
 }
 
@@ -1724,21 +1952,25 @@ button {
 
 .ai-preset-card {
   padding: 12px;
-  border-radius: 13px;
+  border-radius: 15px;
   display: flex;
   align-items: flex-start;
   gap: 10px;
   text-align: left;
-  transition: border-color 0.15s, background-color 0.15s;
+  transition: border-color 0.18s, background-color 0.18s, transform 0.14s;
 }
 
 .ai-preset-card:hover {
-  border-color: var(--c-future);
-  background-color: var(--bg-hover);
+  border-color: var(--c-future-border);
+  background-color: var(--glass-hover);
+}
+
+.ai-preset-card:active {
+  transform: scale(0.98);
 }
 
 .ai-p-ico {
-  font-size: 1.25rem;
+  font-size: 1.28rem;
 }
 
 .ai-preset-card strong {
@@ -1800,7 +2032,7 @@ button {
 
 .ai-msg {
   padding: 13px 15px;
-  border-radius: 13px;
+  border-radius: 15px;
   font-size: 0.86rem;
   line-height: 1.55;
 }
@@ -1808,18 +2040,13 @@ button {
 .ai-msg.user {
   align-self: flex-end;
   max-width: 86%;
-  background-color: var(--c-future);
-  color: #ffffff;
-}
-
-.ai-msg.user .ai-md-p {
-  color: #ffffff;
-  margin-bottom: 0;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(245, 158, 11, 0.22));
+  border: 1px solid var(--c-future-border);
 }
 
 .ai-msg.assistant {
   align-self: stretch;
-  background-color: var(--bg-inset);
+  background: var(--glass-inset);
   border: 1px solid var(--border-subtle);
 }
 
@@ -1857,7 +2084,7 @@ button {
   display: flex;
   gap: 8px;
   padding: 6px;
-  border-radius: 12px;
+  border-radius: 14px;
 }
 
 .ai-input-bar input {
@@ -1871,7 +2098,7 @@ button {
 
 .btn-send-ai {
   padding: 9px 15px;
-  border-radius: 9px;
+  border-radius: 10px;
   white-space: nowrap;
 }
 
@@ -1891,8 +2118,8 @@ button {
 
 .saved-report-card {
   padding: 12px;
-  border-radius: 12px;
-  background-color: var(--bg-inset);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
   border: 1px solid var(--border-subtle);
 }
 
@@ -1913,11 +2140,11 @@ button {
 
 .feedback-banner {
   padding: 9px 12px;
-  border-radius: 10px;
+  border-radius: 11px;
   font-size: 0.8rem;
   background-color: var(--c-income-soft);
   border: 1px solid var(--c-income-border);
-  color: var(--c-income);
+  color: var(--c-income-bright);
 }
 
 .feedback-banner.error {
@@ -1927,7 +2154,7 @@ button {
 }
 
 /* ==========================================================================
-   BARRA INFERIOR MOBILE SÓLIDA (< 840px)
+   DOCK FLUTUANTE INFERIOR LIQUID GLASS (< 840px)
    ========================================================================== */
 .mobile-bottom-dock {
   position: fixed;
@@ -1935,12 +2162,15 @@ button {
   right: 12px;
   bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
   z-index: 40;
-  height: 64px;
+  height: 66px;
   padding: 0 8px;
-  border-radius: 20px;
+  border-radius: 24px;
   display: grid;
   grid-template-columns: 1fr 1fr 64px 1fr 1fr;
   align-items: center;
+  background: var(--glass-dock);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
   box-shadow: var(--shadow-elevated);
 }
 
@@ -1949,19 +2179,24 @@ button {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  height: 50px;
-  border-radius: 12px;
+  gap: 3px;
+  height: 52px;
+  border-radius: 14px;
   color: var(--text-muted);
+  transition: color 0.18s, background-color 0.18s;
 }
 
 .dock-btn.active {
-  color: var(--c-essential);
-  background-color: var(--c-essential-soft);
+  color: var(--c-income-bright);
+  background: rgba(16, 185, 129, 0.13);
+}
+
+[data-theme='light'] .dock-btn.active {
+  color: var(--c-income);
 }
 
 .dock-ico {
-  font-size: 1.1rem;
+  font-size: 1.12rem;
 }
 
 .dock-lbl {
@@ -1970,32 +2205,37 @@ button {
 }
 
 .dock-fab-add {
-  width: 54px;
-  height: 54px;
-  margin: -18px auto 0;
+  width: 56px;
+  height: 56px;
+  margin: -20px auto 0;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 1.7rem;
+  font-size: 1.75rem;
   font-weight: 700;
-  color: #ffffff;
-  background-color: var(--c-essential);
-  border: 3px solid var(--bg-card);
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.38);
+  color: #031710;
+  background: linear-gradient(135deg, #34d399 0%, #10b981 55%, #f59e0b 100%);
+  border: 3px solid rgba(9, 13, 19, 0.9);
+  box-shadow:
+    0 10px 26px rgba(16, 185, 129, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.15s ease;
 }
 
 .dock-fab-add:active {
-  transform: scale(0.93);
+  transform: scale(0.92);
 }
 
 /* ==========================================================================
-   MODAIS SÓLIDOS & TECLADO RÁPIDO EM TEMPO REAL
+   MODAIS LIQUID GLASS & TECLADO RÁPIDO
    ========================================================================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 90;
-  background-color: rgba(15, 23, 42, 0.58);
+  background: rgba(3, 5, 9, 0.72);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -2007,18 +2247,33 @@ button {
   max-height: 94dvh;
   overflow-y: auto;
   padding: 14px 16px calc(env(safe-area-inset-bottom, 0px) + 18px);
-  border-radius: 22px 22px 0 0;
+  border-radius: 26px 26px 0 0;
+  background: var(--glass-modal);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
   display: flex;
   flex-direction: column;
   gap: 10px;
   box-shadow: var(--shadow-elevated);
+  animation: sheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translateY(36px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .sheet-handle {
   width: 40px;
   height: 4px;
   border-radius: 99px;
-  background-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.24);
   margin: 0 auto 2px;
 }
 
@@ -2037,20 +2292,18 @@ button {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background-color: var(--bg-inset);
-  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.09);
   display: grid;
   place-items: center;
   font-size: 0.9rem;
 }
 
-/* Captura Inteligente */
 .smart-capture-bar {
   display: flex;
   align-items: center;
   gap: 6px;
   padding: 5px;
-  border-radius: 12px;
+  border-radius: 14px;
 }
 
 .smart-cap-btn {
@@ -2059,11 +2312,11 @@ button {
   align-items: center;
   gap: 4px;
   padding: 7px 9px;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 0.74rem;
   font-weight: 700;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-subtle);
   cursor: pointer;
 }
 
@@ -2086,44 +2339,45 @@ button {
 .smart-parse-btn {
   width: 32px;
   height: 32px;
-  border-radius: 8px;
-  background-color: var(--c-future);
-  color: #ffffff;
+  border-radius: 10px;
+  background: var(--c-future-soft);
+  border: 1px solid var(--c-future-border);
+  color: var(--c-future);
   display: grid;
   place-items: center;
 }
 
-/* Toggle Saída vs Entrada */
 .entry-type-toggle {
   display: grid;
   grid-template-columns: 1fr 1fr;
   padding: 3px;
-  border-radius: 11px;
+  border-radius: 13px;
 }
 
 .etype-btn {
   height: 34px;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--text-muted);
 }
 
 .etype-btn.active.expense {
-  background-color: var(--c-essential);
-  color: #ffffff;
+  background-color: var(--c-lifestyle-soft);
+  color: var(--c-future);
+  border: 1px solid var(--c-lifestyle-border);
 }
 
 .etype-btn.active.income {
-  background-color: var(--c-income);
-  color: #ffffff;
+  background-color: var(--c-income-soft);
+  color: var(--c-income-bright);
+  border: 1px solid var(--c-income-border);
 }
 
-/* Visor do Valor */
 .amount-display-box {
   padding: 10px 14px;
-  border-radius: 13px;
-  border-left: 4px solid var(--c-essential);
+  border-radius: 15px;
+  border-left: 3px solid var(--c-lifestyle);
 }
 
 .amount-display-box.income-mode {
@@ -2157,9 +2411,8 @@ button {
 .btn-clear-val {
   width: 30px;
   height: 30px;
-  border-radius: 8px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.09);
   font-size: 0.78rem;
   font-weight: 800;
   color: var(--text-secondary);
@@ -2170,11 +2423,11 @@ button {
   justify-content: space-between;
   font-size: 0.73rem;
   font-weight: 600;
-  color: var(--c-essential);
+  color: var(--c-future);
   margin-top: 2px;
 }
 
-/* Teclado Numérico Sólido */
+/* Teclado Numérico Glass */
 .solid-numpad {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -2187,23 +2440,29 @@ button {
 
 .num-key {
   height: 43px;
-  border-radius: 10px;
+  border-radius: 12px;
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.12rem;
   font-weight: 700;
-  background-color: var(--bg-inset);
-  border: 1px solid var(--border-strong);
-  transition: background-color 0.1s, transform 0.08s;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: background-color 0.12s, transform 0.09s;
+}
+
+[data-theme='light'] .num-key {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: var(--border-subtle);
 }
 
 .num-key:active {
-  transform: scale(0.95);
-  background-color: var(--c-essential-soft);
+  transform: scale(0.94);
+  background-color: var(--c-income-soft);
 }
 
 .quick-add-key {
   font-size: 0.84rem;
-  color: var(--c-income);
+  color: var(--c-income-bright);
   background-color: var(--c-income-soft);
   border-color: var(--c-income-border);
 }
@@ -2214,10 +2473,9 @@ button {
 
 .ok-scroll-key {
   font-size: 0.95rem;
-  color: var(--c-essential);
+  color: var(--c-future);
 }
 
-/* Pílulas Horizontais de Categoria e Método */
 .quick-field-group {
   display: flex;
   flex-direction: column;
@@ -2250,22 +2508,29 @@ button {
   border-radius: var(--radius-pill);
   font-size: 0.78rem;
   font-weight: 600;
-  background-color: var(--bg-inset);
-  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  transition: all 0.15s ease;
+}
+
+[data-theme='light'] .choice-chip {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: var(--border-subtle);
 }
 
 .choice-chip.selected {
-  background-color: var(--c-essential);
-  border-color: var(--c-essential);
-  color: #ffffff;
+  background: var(--c-income-soft);
+  border-color: var(--c-income-bright);
+  color: var(--text-primary);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.26);
 }
 
 .credit-extra-row {
   padding: 9px 11px;
-  border-radius: 10px;
+  border-radius: 13px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
@@ -2293,7 +2558,7 @@ button {
   font-size: 0.94rem;
 }
 
-/* TOASTS SÓLIDOS */
+/* TOASTS GLASS */
 .toast-container {
   position: fixed;
   top: calc(env(safe-area-inset-top, 0px) + 14px);
@@ -2310,10 +2575,12 @@ button {
 .solid-toast {
   pointer-events: auto;
   padding: 11px 14px;
-  border-radius: 12px;
-  background-color: #0f172a;
+  border-radius: 16px;
+  background: rgba(11, 16, 23, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   color: #f8fafc;
-  border-left: 4px solid #10b981;
+  border: 1px solid var(--c-income-border);
   box-shadow: var(--shadow-elevated);
   display: flex;
   align-items: center;
@@ -2325,8 +2592,8 @@ button {
 .toast-undo-btn {
   padding: 4px 10px;
   border-radius: 99px;
-  background-color: #2563eb;
-  color: #ffffff;
+  background: rgba(251, 191, 36, 0.2);
+  color: #fde68a;
   font-weight: 700;
   font-size: 0.75rem;
 }
@@ -2367,9 +2634,9 @@ button {
   .tablet-sidebar {
     display: flex;
     flex-direction: column;
-    width: 256px;
+    width: 258px;
     margin: 14px 0 14px 14px;
-    padding: 18px 14px;
+    padding: 20px 14px;
     border-radius: var(--radius-2xl);
     flex-shrink: 0;
     gap: 14px;
@@ -2385,13 +2652,13 @@ button {
   .brand-icon-img {
     width: 40px;
     height: 40px;
-    border-radius: 10px;
+    border-radius: 11px;
   }
 
   .brand-name {
     display: block;
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 1.15rem;
+    font-size: 1.16rem;
     font-weight: 800;
   }
 
@@ -2403,20 +2670,23 @@ button {
   .btn-rail-launch {
     width: 100%;
     padding: 12px 14px;
-    border-radius: 12px;
+    border-radius: 15px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     font-weight: 800;
     font-size: 0.9rem;
-    color: #ffffff;
-    background-color: var(--c-essential);
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    color: #031710;
+    background: linear-gradient(135deg, #34d399 0%, #10b981 60%, #059669 100%);
+    box-shadow:
+      0 10px 24px -6px rgba(16, 185, 129, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    transition: transform 0.15s ease;
   }
 
   .btn-rail-launch:hover {
-    filter: brightness(1.06);
+    transform: translateY(-1px);
   }
 
   .plus-badge {
@@ -2426,13 +2696,13 @@ button {
   .sidebar-nav {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
     flex: 1;
   }
 
   .rail-nav-btn {
     padding: 10px 12px;
-    border-radius: 10px;
+    border-radius: 13px;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -2440,21 +2710,27 @@ button {
     font-weight: 600;
     color: var(--text-secondary);
     text-align: left;
+    transition: background-color 0.16s, color 0.16s;
   }
 
   .rail-nav-btn:hover {
-    background-color: var(--bg-hover);
+    background-color: var(--glass-hover);
   }
 
   .rail-nav-btn.active {
-    background-color: var(--c-essential-soft);
-    color: var(--c-essential);
+    background: var(--c-income-soft);
+    border: 1px solid var(--c-income-border);
+    color: var(--c-income-bright);
     font-weight: 700;
+  }
+
+  [data-theme='light'] .rail-nav-btn.active {
+    color: var(--c-income);
   }
 
   .color-legend-box {
     padding: 11px 12px;
-    border-radius: 12px;
+    border-radius: 14px;
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -2465,7 +2741,7 @@ button {
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--text-muted);
+    color: var(--c-future);
     margin-bottom: 2px;
   }
 
@@ -2473,7 +2749,7 @@ button {
     display: flex;
     align-items: center;
     gap: 7px;
-    font-size: 0.73rem;
+    font-size: 0.72rem;
     color: var(--text-secondary);
   }
 
@@ -2486,7 +2762,7 @@ button {
 
   .sidebar-footer {
     padding: 11px 12px;
-    border-radius: 12px;
+    border-radius: 14px;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -2542,7 +2818,7 @@ button {
   }
 
   .modal-sheet {
-    border-radius: 20px;
+    border-radius: 26px;
     max-height: 90dvh;
     padding: 20px 22px;
   }
